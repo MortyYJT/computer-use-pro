@@ -1,0 +1,7 @@
+name: cup-preview
+version: 0.1.0
+description: "Run a synthetic, two-page CUP form inside an isolated local Chromium context. Preview only."
+provides_tools:
+  - cup_preview
+  - cup_prepare_study
+  - leapashore_readiness

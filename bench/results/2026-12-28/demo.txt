@@ -1,0 +1,6 @@
+
+> computer-use-pro@0.1.0-dev.0 test:demo
+> node bench/demo.js
+
+Study demo passed
+Application demo passed

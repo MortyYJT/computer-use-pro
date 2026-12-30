@@ -3,13 +3,48 @@
   "version": "0.1.0-dev.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "exports": {
     ".": "./src/index.js",
-    "./gate": "./src/action-gate.js"
+    "./gate": "./src/action-gate.js",
+    "./form": "./src/form/session.js",
+    "./surface": "./src/form/surface.js",
+    "./usage": "./src/usage.js"
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "demo": "node examples/late-plan.js"
+    "build:desktop": "CONFIGURATION=release bash macos/LeapAshore/Tools/desktop.sh",
+    "install:desktop": "CONFIGURATION=release bash macos/LeapAshore/Tools/desktop.sh --install",
+    "test:desktop-cup": "LEAP_VERIFY_CUP=only CONFIGURATION=debug bash macos/LeapAshore/Tools/desktop.sh --verify",
+    "test:desktop": "CONFIGURATION=debug bash macos/LeapAshore/Tools/desktop.sh --verify && python3 -IB macos/LeapAshore/Tools/check-desktop.py",
+    "build:mac": "bash macos/LeapAshore/Tools/bundle.sh",
+    "install:mac": "bash macos/LeapAshore/Tools/bundle.sh --install",
+    "test:mac": "bash macos/LeapAshore/Tools/verify.sh",
+    "test:mac-protocol": "python3 -IB bench/mac_check.py",
+    "demo": "node examples/late-plan.js",
+    "demo:move": "node examples/moving-window.js",
+    "demo:study": "node scripts/build-demo.js dist/study.html --study",
+    "demo:mini": "python3 scripts/check-leapashore.py --mini --interactive",
+    "demo:agent": "python3 scripts/check-leapashore.py --hermes --local-model --interactive",
+    "demo:form": "node scripts/build-demo.js dist/cup.html",
+    "test:demo": "node bench/demo.js",
+    "test:hermes": "python3 scripts/check-hermes.py",
+    "test:leap": "python3 scripts/check-leapashore.py",
+    "test:mini": "python3 scripts/check-leapashore.py --mini",
+    "test:leap-replay": "python3 scripts/replay-leapashore.py",
+    "test:agent": "python3 scripts/check-leapashore.py --hermes --local-model",
+    "test:cli": "python3 bench/cli.py",
+    "bench:intent": "python3 bench/intent.py",
+    "bench:buttons": "node bench/miniwob.js",
+    "verify:results": "node bench/verify.js",
+    "bench": "node bench/run.js",
+    "bench:vision": "node bench/vision.js",
+    "bench:model": "node bench/model.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.61.1"
   }
 }

@@ -1,0 +1,44 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#1c302e;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;transition:background .14s}
+button:focus-visible, input:focus,textarea:focus,select:focus{outline:3px solid #b7e9db;outline-offset:2px}
+button{padding:9px 14px;border:1px solid #ccd8d4;background:#fff;border-radius:9px;font-weight:550;font-size:14px}
+button:disabled{opacity:.42;cursor:default}button:hover:enabled{background:#e7f3ee}
+button.primary{background:#096753;color:white;border-color:#096753}button.primary:hover:enabled{background:#064c3d}
+header,main,footer{width:min(1110px,94%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.5px}
+.logo{background:#095648;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:white}
+.isolated{font-size:12px;letter-spacing:.6px;color:#536e67;font-weight:500}
+.hero{display:flex;gap:12px;justify-content:space-between;align-items:end;padding:16px 0 23px}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3.2vw,36px);line-height:1.3;letter-spacing:-1px;margin-bottom:8px}
+h2,legend{font-size:20px;font-weight:650}p,.muted{color:#597069}#reset{white-space:nowrap}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+.panel{background:white;border:1px solid #dfe6e1;border-radius:17px;overflow:hidden}
+.top{font-size:13px;letter-spacing:.3px;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:#fbfcfb;border-bottom:1px solid #e7ece7}
+.top b{color:#364e47}#sheet{padding:24px;min-height:435px}
+fieldset{border:none;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 15px}
+.fields>div{min-width:0}.fields.reverse{grid-template-columns:1.1fr .9fr}.wide{grid-column:1/-1}
+label{font-size:13px;font-weight:550;color:#425d54;display:block;margin-bottom:5px}
+input,textarea,select{width:100%;min-width:0;border:1px solid #d4ddd7;background:#f9fbfa;border-radius:8px;padding:9px 11px;line-height:1.4;min-height:43px}
+input:focus,select:focus,textarea:focus{background:white;border-color:#148266}textarea{resize:vertical;height:81px}
+.nav,.submit{display:block;margin:24px 0 0 auto}.submit{color:#8c432e;border-color:#dfc1b8}
+.preview dl{display:grid;grid-template-columns:105px minmax(0,1fr);margin:0}
+dt,dd{margin:0;border-bottom:1px solid #edf0ed;padding:6px 0;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}dt{color:#6a7e77}
+aside{min-width:0}.body{padding:22px}
+.state{border-radius:7px;background:#e1f3eb;padding:3px 10px;font-weight:600;color:#006247}
+.state[data-paused=true]{background:#ffecd0;color:#8c4b14}
+#summary{font-size:15px;font-weight:600;margin:3px 0 12px;color:#1c302e}
+#progress{height:6px;border-radius:6px;overflow:hidden;background:#edf2ef}
+#fill{height:100%;background:#149c77;transition:width .2s ease}
+.metrics{display:flex;justify-content:space-between;color:#5b746c;margin:10px 0 17px;font-size:13px;gap:5px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#start{grid-column:1/-1}#cancel{color:#a3422e}.tip{font-size:13px;line-height:1.7;margin-top:15px;min-height:44px}
+.events{padding:17px 22px;border-top:1px solid #e3eae5}.events strong{font-size:14px}
+ol{padding:0;margin:8px 0 0;list-style:none;font-size:13px}
+li{display:flex;gap:12px;align-items:baseline;padding:3px 0;color:#40534c}
+li:first-child{color:#03664e;font-weight:600}
+time{font-size:11px;min-width:49px;font-variant-numeric:tabular-nums;color:#70827c}
+footer{padding:20px 0 26px;color:#6d7c76;font-size:12px}
+@media(max-width:780px){.grid{display:flex;flex-direction:column}.panel{width:100%}aside{order:-1}.hero{align-items:center}.events{display:none}.body,#sheet{padding:16px}.hero p{font-size:13px}.brand{font-size:15px}.isolated{font-size:11px}.fields{gap:10px}.top{padding:12px 16px}.tip{min-height:0}header{padding:13px 0}#sheet{min-height:0}.metrics{font-size:12px}.nav,.submit{margin-top:14px}}
+@media(max-width:410px){.fields,.fields.reverse{grid-template-columns:1fr}.brand{font-size:14px}.isolated{max-width:100px;text-align:right}.actions button{padding:8px}.hero{padding:8px 0 14px}}

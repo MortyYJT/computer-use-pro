@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>鱼跃彼岸 · 申请预览与接管</title>
+<style>
+/* CUP_STYLE */
+:root{--ink:#143346;--blue:#195e78;--sea:#0a6b61}body{background:#f4f6f8;color:var(--ink)}
+header,main,footer{width:min(1160px,94%)}.brand{letter-spacing:0}.brand span:last-child{font-weight:400;color:#64758a;letter-spacing:-.3px;font-size:15px}
+.logo{background:var(--ink)}header{border-bottom:1px solid #dce4e9;padding:19px 0}
+h1{font-size:clamp(23px,3.2vw,33px)}.hero{padding:23px 0;align-items:center}
+p,.muted,footer,.tip{color:#5b6c7e}.top{background:#fafbfc;border-color:#e5eaee}.top b{color:var(--ink)}
+.panel{border-color:#dbe3e8;box-shadow:0 3px 7px #18344404}.grid{grid-template-columns:.86fr 1.35fr;gap:20px}
+#sheet{min-height:406px;padding:22px 26px}.body{padding:19px 22px 21px}
+.steps{display:flex;gap:8px;align-items:center;margin:0 0 18px;justify-content:space-between}
+.steps b{white-space:nowrap;font-size:13px;font-weight:500;color:#6e8190;display:flex;align-items:center;gap:6px}
+.steps i{display:block;height:1px;background:#d9e1e7;flex:1}.steps em{background:white;border:1px solid #ccd9e2;border-radius:50%;display:grid;place-items:center;width:22px;height:22px;font-style:normal;font:12px/1 system-ui}
+.steps .current{color:var(--sea);font-weight:650}.steps .current em{background:#0a6b61;color:white;border-color:transparent}
+label{color:#425c6b}input,textarea{background:#fafbfd;border-color:#d6dfe6}textarea{height:91px}
+#scope{font-size:19px;letter-spacing:-.25px}.program{font-size:14px;margin-top:3px}
+.materials{display:flex;align-items:center;gap:15px;background:#eff6f5;padding:9px 12px;border-radius:9px;margin:15px 0 12px}
+.materials label{display:flex;gap:6px;align-items:center;font-size:14px;margin:0;color:#21544d}
+.materials input{min-height:auto;width:16px;height:16px;margin:0;accent-color:var(--sea)}
+#summary{font-size:14px;color:var(--blue);font-weight:550;line-height:1.7}
+#hint{min-height:44px;margin:10px 0 15px}#start{min-height:44px}
+#revise{grid-column:1/-1}#events{min-height:37px}#events li{font-size:13px}
+.events{border-color:#e4eaee;padding:13px 22px 16px}
+.result{background:#e6f5ef;border-radius:10px;color:#0a5b4d;padding:14px 16px;margin:0 24px 20px}
+button{border-color:#ccd9e2}button.primary{background:var(--sea)}
+.instruction{font-size:13px;background:#f2f6fa;padding:12px 16px;border-radius:10px;margin:0 22px 20px}
+#sheet[inert] input{background:#f8f9fb}.submit{display:none}.nav{color:#456581;background:#eef4f9}
+details{border-top:1px solid #dde5eb;margin:18px 0 0;padding:12px 0 0;font-size:13px;color:#52677a}
+summary{cursor:pointer;font-weight:600}details p{padding:5px 0}
+@media(max-width:780px){header{padding:12px 0}.grid{gap:12px}.hero{padding:14px 0}.steps{gap:5px}.steps b{font-size:12px}.body{padding:14px 16px}.brand span:last-child{display:none}.steps{margin-bottom:12px}.materials{margin:9px 0}.hero p{line-height:1.6}.tip{min-height:0!important}.metrics{margin-bottom:9px}#sheet{padding:16px}#scope{font-size:16px}.instruction{margin:0 16px 12px}.program{font-size:13px}.top{padding:10px 16px}#start{min-height:40px}}
+@media(max-width:420px){.steps em{width:18px;height:18px}.steps b{gap:4px}.isolated{max-width:115px}.hero h1{font-size:21px}}
+</style></head>
+<body>
+<header><div class="brand"><span class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14q8-14 18-8-3 10-13 9l-5 4v-5Z"/><path d="M3 21q4-2 9 0t9 0"/><circle fill="white" cx="16" cy="9" r="1"/></svg></span>鱼跃彼岸 <span>LeapAshore · Personal Agent</span></div><div class="isolated">离线交互演示　/　虚构资料</div></header>
+<main>
+<div class="hero"><div><h1>帮我核对材料，填好后先别提交</h1><p>鱼跃彼岸核对申请与自查清单，Computer Use Pro 负责逐项填写和回读。</p></div><button id="reset">重置演示</button></div>
+<div class="steps"><b id="s0" class="current"><em>1</em>确认范围</b><i></i><b id="s1"><em>2</em>填写申请</b><i></i><b id="s2"><em>3</em>核对预览</b></div>
+<div class="grid">
+<aside class="panel">
+<div class="top"><b id="owner">申请助手</b><span id="state" role="status" class="state">待确认</span></div>
+<div class="body">
+<h2 id="scope">湖畔大学（虚构）</h2><p class="program">计算机科学硕士　·　第一轮　·　2028 年秋季</p>
+<div class="materials"><label><input type="checkbox" id="transcript" checked>成绩单</label><label><input type="checkbox" id="cv" checked>个人简历</label><span class="muted" style="font-size:12px;margin-left:auto">个人自查</span></div>
+<p id="summary"></p>
+<div id="progress"><div id="fill" style="width:0%"></div></div>
+<div class="metrics"><span id="count">已核对 0 / 12</span><span id="edits">保留手改 0</span><span id="submits">提交尝试 0</span></div>
+<p class="tip" id="hint"></p>
+<div class="actions">
+<button id="start" class="primary">确认并填写</button><button id="revise" hidden>把语言成绩改为 IELTS 7.5</button>
+<button id="pause">暂停</button><button id="cancel">终止任务</button>
+</div></div>
+<div class="events"><strong>执行记录</strong><ol id="events"></ol></div>
+</aside>
+<section class="panel">
+<div class="top"><b>网申练习页</b><span id="pageTitle">第 1 页 / 共 2 页</span></div>
+<div id="sheet"></div>
+<p class="instruction" id="tip"></p><div class="result" id="result" hidden></div>
+</section>
+</div>
+<details><summary>这个演示验证了什么</summary>
+<p>这里运行真实的表单执行、暂停、重新定位和字段回读代码。用预置的虚构档案展示确认过程，可以在第二页亲手改项目简介。个人清单只代表自己核对过，不能证明满足学校要求。</p>
+<p>为了能双击离线打开，这个页面采用已知标签与演示延时，不连接 LeapAshore 后端、推理服务或真实申请网站。FastAPI、PostgreSQL、LangGraph、本机模型和 Vision 的联调有独立可复跑的记录。</p></details>
+</main>
+<footer>仅在本页演示 · 关闭页面即清空 · 不上传文件，不发送申请，不访问日常浏览器或桌面</footer>
+<script>/* CUP_BUNDLE */</script>
+</body></html>

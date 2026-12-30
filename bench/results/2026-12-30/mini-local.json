@@ -1,0 +1,111 @@
+{
+  "passed": [
+    "await-confirmation",
+    "no-other-application",
+    "no-other-confirmation",
+    "invalid-approval",
+    "no-submit-parameter",
+    "decline",
+    "decline-final",
+    "double-click",
+    "preview-12",
+    "mini-result-in-host",
+    "application-unchanged",
+    "already-confirmed",
+    "new-graph-restores-pending",
+    "mini-swapped-target",
+    "mini-runtime",
+    "stale-application",
+    "stale-profile",
+    "missing-transcript",
+    "missing-gpa",
+    "no-spurious-launch",
+    "receipt-is-not-completion",
+    "unknown-never-retried",
+    "strict-evidence-types",
+    "guard-wrong-target-rejected",
+    "guard-unexpected-verb-rejected",
+    "guard-same-label-replacement-rejected",
+    "guard-ambiguous-target-rejected",
+    "guard-extra-request-blocked",
+    "guard-preview-intact",
+    "guard-replayed-click-blocked",
+    "guard-changed-frame-rejected",
+    "guard-swapped-values-rejected"
+  ],
+  "checks": 32,
+  "realPreviews": 2,
+  "host": {
+    "source": "LeapAshore",
+    "entry": "FastAPI TestClient",
+    "result": {
+      "state": "preview",
+      "checked": 12,
+      "submitAttempts": 0,
+      "verified": true,
+      "source": "synthetic-study"
+    }
+  },
+  "audits": [
+    {
+      "runtime": "SkyDiveRuntime",
+      "status": "completed",
+      "model": "mlx-community/Qwen3.5-0.8B-4bit",
+      "choice": "A",
+      "review": "YES",
+      "clicks": 1,
+      "usage": [
+        {
+          "input": 698,
+          "output": 2
+        },
+        {
+          "input": 667,
+          "output": 2
+        }
+      ],
+      "unexpectedRequests": 0,
+      "elapsedMs": 2650
+    },
+    {
+      "runtime": "SkyDiveRuntime",
+      "status": "completed",
+      "model": "mlx-community/Qwen3.5-0.8B-4bit",
+      "choice": "B",
+      "review": "YES",
+      "clicks": 1,
+      "usage": [
+        {
+          "input": 698,
+          "output": 2
+        },
+        {
+          "input": 667,
+          "output": 2
+        }
+      ],
+      "unexpectedRequests": 0,
+      "elapsedMs": 2644
+    }
+  ],
+  "routes": {},
+  "langgraph": "1.2.9",
+  "database": "pgvector/pgvector:pg16",
+  "leapashore": "e4f38e6fb127338de9d53e1d1559a57c91f156f1",
+  "workingTree": "local, including pending changes",
+  "miniSkydive": "f64c0325d63e551028caa061f39ce9ee43fbe7ef",
+  "modelRevision": "f607c492a6aeeb50ca73cca0b924c006331a02af",
+  "sourceSHA256": {
+    "bench/leapashore.py": "9e536e2a8c40301285474b28bdff50f7791fd0d91863e9d14d97f59a83851e8c",
+    "bench/mini_guards.py": "8a850156a10bae3893e8fdbd7121ae9ac2a6a489308c5bfe60089af366a825dc",
+    "scripts/check-leapashore.py": "41396486f42b763b8fac7b089e90c42df16cc173ef360f314fdb856f2127fd8e",
+    "scripts/mini_preview.py": "37d79c6e1218ba922b04bdcb562b584017065e3f41ad101b1a708c69dbdbd76c",
+    "plugins/leapashore_cup/__init__.py": "d0b17b23f287d20ee097dc513b9a5eb7ff27be0ab62cbea01e29921a5e40e7c8",
+    "plugins/leapashore_cup/mini.py": "abe449063cbca68366e077400589e3e9f6dd5f24f2875f99acb5b9cfd4a1130b",
+    "examples/study/form.js": "c046783b51005f71f692b9903127300c3c28dd062fdaa003e485c3dd82dc2926",
+    "examples/study/preview.js": "5c3d62dd8d604429f3b2b90377dda5e6fa61b9340d08a839e76511d9557da809",
+    "src/form/session.js": "5075ee99712d067262f42caad76338861adf7d5852e8844c10c6fdab6fa4188f",
+    "src/form/order.js": "8d84f54708b474315c4177e1bde3d77f232834dab79558339f8b0d3b67eb5bb9",
+    "src/form/surface.js": "f6acdd44cb648243cadd021c4fd1411aed90c5e7893395116f40a84fde116662"
+  }
+}

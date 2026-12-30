@@ -1,0 +1,92 @@
+{
+  "passed": [
+    "await-confirmation",
+    "no-other-application",
+    "no-other-confirmation",
+    "invalid-approval",
+    "no-submit-parameter",
+    "decline",
+    "decline-final",
+    "local-model-route",
+    "hermes-check-only",
+    "hermes-prepare-only",
+    "hermes-blocked",
+    "double-click",
+    "preview-12",
+    "application-unchanged",
+    "already-confirmed",
+    "new-graph-restores-pending",
+    "stale-application",
+    "stale-profile",
+    "missing-transcript",
+    "missing-gpa",
+    "no-spurious-launch",
+    "receipt-is-not-completion",
+    "unknown-never-retried",
+    "strict-evidence-types"
+  ],
+  "checks": 24,
+  "realPreviews": 2,
+  "host": {
+    "tool": "cup_prepare_study",
+    "denied": 3,
+    "oneShot": true,
+    "receipt": {
+      "state": "awaiting"
+    },
+    "commit": "73162b00eefde3794bed0afb53d84a19c0eed230"
+  },
+  "audits": [
+    {
+      "usage": [
+        {
+          "input": 53,
+          "output": 2
+        },
+        {
+          "input": 53,
+          "output": 2
+        }
+      ],
+      "vision": true
+    },
+    {
+      "usage": [
+        {
+          "input": 53,
+          "output": 2
+        },
+        {
+          "input": 53,
+          "output": 2
+        }
+      ],
+      "vision": true
+    }
+  ],
+  "routes": {
+    "prepare": {
+      "action": "prepare",
+      "calls": []
+    },
+    "check": {
+      "action": "check",
+      "calls": [
+        {
+          "decision": "check",
+          "input": 67,
+          "output": 2,
+          "ms": 62.56
+        }
+      ]
+    },
+    "skip": {
+      "action": "skip",
+      "calls": []
+    }
+  },
+  "langgraph": "1.2.9",
+  "database": "pgvector/pgvector:pg16",
+  "leapashore": "e4f38e6fb127338de9d53e1d1559a57c91f156f1",
+  "workingTree": "local, including pending changes"
+}

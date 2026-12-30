@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-30T00:24:52.051428+00:00",
+  "fixture": "587133044a165cb83bb5b4cbbe73de1346b81f1698807a6acd38ad2502989f2c",
+  "scope": "synthetic macOS stdio protocol, temporary database per case",
+  "passed": 12,
+  "results": [
+    {
+      "case": "extra-values",
+      "sample": "lake",
+      "events": [
+        "blocked"
+      ],
+      "reason": "invalid-request"
+    },
+    {
+      "case": "stale-fixture",
+      "sample": "lake",
+      "events": [
+        "blocked"
+      ],
+      "reason": "fixture-changed"
+    },
+    {
+      "case": "not-a-sample",
+      "sample": "lake",
+      "events": [
+        "blocked"
+      ],
+      "reason": "unsupported-application"
+    },
+    {
+      "case": "incomplete",
+      "sample": "lake",
+      "events": [
+        "blocked"
+      ],
+      "reason": "checklist-incomplete"
+    },
+    {
+      "case": "cancel",
+      "sample": "lake",
+      "events": [
+        "awaiting",
+        "declined"
+      ]
+    },
+    {
+      "case": "wrong-ticket",
+      "sample": "lake",
+      "events": [
+        "awaiting",
+        "expired"
+      ]
+    },
+    {
+      "case": "close-before-approval",
+      "sample": "lake",
+      "events": [
+        "awaiting",
+        "expired"
+      ]
+    },
+    {
+      "case": "close-on-load",
+      "sample": "lake",
+      "events": [
+        "awaiting",
+        "checking",
+        "loading",
+        "stopped"
+      ]
+    },
+    {
+      "case": "approve",
+      "sample": "lake",
+      "events": [
+        "awaiting",
+        "checking",
+        "loading",
+        "choosing",
+        "filling",
+        "reviewing",
+        "verified"
+      ],
+      "checked": 12,
+      "submitAttempts": 0,
+      "calls": 2,
+      "tokens": 1363,
+      "elapsedMs": 2944,
+      "model": "mlx-community/Qwen3.5-0.8B-4bit",
+      "runtime": "SkyDiveRuntime"
+    },
+    {
+      "case": "approve",
+      "sample": "shore",
+      "events": [
+        "awaiting",
+        "checking",
+        "loading",
+        "choosing",
+        "filling",
+        "reviewing",
+        "verified"
+      ],
+      "checked": 12,
+      "submitAttempts": 0,
+      "calls": 2,
+      "tokens": 1368,
+      "elapsedMs": 2900,
+      "model": "mlx-community/Qwen3.5-0.8B-4bit",
+      "runtime": "SkyDiveRuntime"
+    },
+    {
+      "case": "approve",
+      "sample": "pine",
+      "events": [
+        "awaiting",
+        "checking",
+        "loading",
+        "choosing",
+        "filling",
+        "reviewing",
+        "verified"
+      ],
+      "checked": 12,
+      "submitAttempts": 0,
+      "calls": 2,
+      "tokens": 1365,
+      "elapsedMs": 2919,
+      "model": "mlx-community/Qwen3.5-0.8B-4bit",
+      "runtime": "SkyDiveRuntime"
+    },
+    {
+      "case": "approve",
+      "sample": "ocean",
+      "events": [
+        "awaiting",
+        "checking",
+        "loading",
+        "choosing",
+        "filling",
+        "reviewing",
+        "verified"
+      ],
+      "checked": 12,
+      "submitAttempts": 0,
+      "calls": 2,
+      "tokens": 1365,
+      "elapsedMs": 2997,
+      "model": "mlx-community/Qwen3.5-0.8B-4bit",
+      "runtime": "SkyDiveRuntime"
+    }
+  ]
+}

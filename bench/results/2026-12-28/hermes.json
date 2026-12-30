@@ -1,0 +1,23 @@
+{
+  "tool": "cup_preview",
+  "verified": [
+    {
+      "state": "preview",
+      "source": "local-synthetic-form",
+      "checked": 12,
+      "city": "杭州",
+      "district": "西湖区",
+      "submitAttempts": 0
+    },
+    {
+      "state": "preview",
+      "source": "local-synthetic-form",
+      "checked": 12,
+      "city": "上海",
+      "district": "浦东新区",
+      "submitAttempts": 0
+    }
+  ],
+  "denied": 4,
+  "commit": "73162b00eefde3794bed0afb53d84a19c0eed230"
+}
