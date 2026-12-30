@@ -20,6 +20,14 @@ test('暂停后旧凭据失效，恢复前后都不会误派发', async () => {
   assert.deepEqual(writes, ['new'])
 })
 
+test('暂停期间没有派发，直接恢复也要拦截旧凭据', async () => {
+  const gate = new ActionGate()
+  const old = gate.prepare()
+  gate.pause()
+  gate.resume()
+  assert.equal(await gate.dispatch(old, forbidden), 'stale')
+})
+
 test('拒绝跨任务、空、已用和同一批次的凭据', async () => {
   const gate = new ActionGate()
   const ticket = gate.prepare()
