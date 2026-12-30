@@ -17,7 +17,13 @@ npm run bench -- 1 .local/ci
 node bench/verify.js .local/ci --controller-only
 ```
 
-Each browser round uses 31 scenarios and two layouts. Some scenarios require a stop. The verifier checks the source digest, event order, individual outcomes and aggregate counts. This is a synthetic controller test, not a desktop task success rate.
+The commands above generate a fresh round of 31 synthetic scenarios in two layouts. Some cases require a stop. The verifier checks the source digest, event order, individual outcomes and totals. A successful stop and a completed form count separately.
+
+## Recheck saved results
+
+Run `npm run verify:controller` to check the [2026-12-30 controller records](bench/results/2026-12-30/controller/) against their listed inputs. The [reviewed checkout](https://github.com/MortyYJT/computer-use-pro/tree/3561d5b5efbf918cead73118980320b53dedbe1c) matches those inputs. This checks existing records without running new trials.
+
+The [2026-12-28 archive](bench/results/2026-12-28/) has an unmatched source digest. Its historical command `npm run verify:results` fails at that check. Keep the original records and digest intact. See [evaluation boundaries](docs/验证计划.md#历史实验) for details.
 
 ## Repository
 
@@ -26,7 +32,7 @@ Each browser round uses 31 scenarios and two layouts. Some scenarios require a s
 - [Runtime](runtime/) contains an optional MiniSkydive experiment and a macOS Vision helper. The experiment observes a headless page, selects one of two targets and uses scripted form filling. It cannot take arbitrary instructions or operate the user's desktop.
 - [Evaluation notes](docs/验证计划.md) separate proposed scenarios from measured results. [Current handoff](docs/交接-2026-12-30-LeapAshore.md) explains the repository split.
 
-The optional protocol and MiniSkydive suites need a LeapAshore API environment, Docker, model assets and an Apple Silicon Mac. See the [integration guide](docs/LeapAshore-本机委托.md). They never run against production data. The old Hermes experiments and native demo are only in Git history.
+The optional protocol and MiniSkydive suites need a LeapAshore API environment, Docker, model assets and an Apple Silicon Mac. See the [integration guide](docs/LeapAshore-本机委托.md). They never run against production data. The retired Hermes integration and native demo remain in Git history. Their measurement records remain here.
 
 ## License
 
