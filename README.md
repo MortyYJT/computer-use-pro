@@ -6,11 +6,12 @@ The [LeapAshore macOS client](https://github.com/MortyYJT/LeapAshore/tree/main/m
 
 ## Run the offline tests
 
-Use Node.js 22 or later. The controller tests require no account, model, microphone or desktop permissions.
+Use Node.js 22 or later and Python 3.10+ on macOS or Linux. The controller tests require no account, model, microphone or desktop permissions.
 
 ```sh
 npm ci
 npm test
+python3 -B -m unittest discover -s tests -p 'test_*.py'
 ./node_modules/.bin/playwright-core install chromium --only-shell
 npm run bench -- 1 .local/ci
 node bench/verify.js .local/ci --controller-only
