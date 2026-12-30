@@ -1,0 +1,4 @@
+Passed 未调用工具。
+Passed 没有生成确认单，也没有启动表单执行。
+Passed 已取消，CUP 未启动。
+Passed 预览已通过像素核验。

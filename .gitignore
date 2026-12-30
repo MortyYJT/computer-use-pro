@@ -13,3 +13,5 @@ coverage/
 dist/
 .tmp/
 .local/
+__pycache__/
+*.py[cod]

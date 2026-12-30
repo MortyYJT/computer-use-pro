@@ -1,0 +1,385 @@
+{
+  "verifiedAt": "2026-12-30T10:03:32+08:00",
+  "app": "site.mortyyjt.leapashore.desktop",
+  "version": "0.3.0",
+  "arch": "arm64",
+  "macOS": "26.7.3",
+  "signing": "ad-hoc, codesign --verify --deep --strict passed",
+  "launchServices": {
+    "count": 1,
+    "bundle": "~/Desktop/LeapAshore.app",
+    "executable": "~/Desktop/LeapAshore.app/Contents/MacOS/LeapAshoreDesktop",
+    "launched": true,
+    "hidden": false
+  },
+  "componentDigests": {
+    "Contents/MacOS/LeapAshoreDesktop": "e612fdfd4d8e93e0abf39fa8aac7c5dd24661459bd17463b29ffa4fe4eaa6d78",
+    "Contents/Resources/Rules.js": "e03ac29023ff00255b36b76bd38489343e3c1cc2f73ec5db6ccaa82b0c3a299f",
+    "Contents/Info.plist": "83e6bca6f4da4dee09c59f24928907829fe77697d0ec047182f6f4e77bd8b0cb",
+    "Contents/Resources/AppIcon.icns": "2eca4f9d777b05ed1563a89d2e4b211ff57cfc67905fdffbcc2487f28e034c9b"
+  },
+  "webReference": {
+    "base": "ab062a75c98cebdad8cc88b699727002c719e501",
+    "includesWorkingChanges": false,
+    "tree": "ddec7a553894556f8a2254b92a0b316f0edc8c15",
+    "pageRoutes": [
+      "/",
+      "/admin",
+      "/admin/sources/[id]",
+      "/advisor",
+      "/applications",
+      "/materials",
+      "/me",
+      "/portfolio",
+      "/privacy",
+      "/programs/[id]",
+      "/reminders/unsubscribe",
+      "/roadmap",
+      "/schools",
+      "/schools/[slug]",
+      "/tiers"
+    ]
+  },
+  "accountVerification": {
+    "isolated": true,
+    "postgresUpgrade": "account, profile, session and application links verified before upgrade, after upgrade, after downgrade and on re-upgrade",
+    "makeVerify": {
+      "ports": "isolated loopback; existing dev-server walkthrough",
+      "backend": 1488,
+      "web": 566,
+      "cd": 62,
+      "browser": 401,
+      "failures": 0
+    },
+    "crossClient": {
+      "devRuns": 3,
+      "productionBuildRuns": 1,
+      "checksPerRun": [
+        "device-only legacy identity is not silently uploaded",
+        "browser imported an old nickname and WebP avatar with explicit consent",
+        "existing Web account sets password, signs out and re-enters the same account",
+        "Swift client password sign-in and avatar decode, Mac writes nickname to same server",
+        "Web picks up native change on focus without losing the avatar",
+        "stale browser edit is refused and reloads the current version",
+        "explicit removal survives reload",
+        "mobile browser code login returns to the original id with no runtime errors"
+      ]
+    },
+    "additionalProductionBuildChecks": [
+      "registration requires matching passwords and returns a new account",
+      "a new nickname and a resized avatar are saved together",
+      "mobile password recovery signs out the previous browser",
+      "password recovery preserves account id, avatar and name, and the old window refreshes on focus"
+    ],
+    "productionBuildNavigation": [
+      {
+        "width": 1280,
+        "path": "/materials",
+        "heading": "材料"
+      },
+      {
+        "width": 1280,
+        "path": "/schools",
+        "heading": "学校库"
+      },
+      {
+        "width": 1280,
+        "path": "/roadmap",
+        "heading": "申请路线图"
+      },
+      {
+        "width": 1280,
+        "path": "/applications",
+        "heading": "我的申请"
+      },
+      {
+        "width": 1280,
+        "path": "/",
+        "heading": "总览"
+      },
+      {
+        "width": 390,
+        "path": "/schools",
+        "heading": "学校库"
+      },
+      {
+        "width": 390,
+        "path": "/roadmap",
+        "heading": "申请路线图"
+      },
+      {
+        "width": 390,
+        "path": "/applications",
+        "heading": "我的申请"
+      },
+      {
+        "width": 390,
+        "path": "/",
+        "heading": "总览"
+      }
+    ],
+    "productionBuildNote": "An extra run of the development walkthrough against a prefetching build passed 394/401. The 7 placeholder timing checks require the development server (scripts/walkthrough.cjs). Verified 9 final destinations independently on the production build."
+  },
+  "publication": {
+    "pr": 137,
+    "prUrl": "https://github.com/MortyYJT/LeapAshore/pull/137",
+    "sourceTree": "ddec7a553894556f8a2254b92a0b316f0edc8c15",
+    "commit": "67d0080d58577ebcb020897c5e510e28e65a700f",
+    "matchingFiles": 28,
+    "flows": {
+      "pullRequest": {
+        "id": 52657298840,
+        "url": "https://github.com/MortyYJT/LeapAshore/actions/runs/52657298840",
+        "status": "success",
+        "jobs": [
+          "backend",
+          "deploy-scripts",
+          "advisor-eval",
+          "web"
+        ]
+      },
+      "main": {
+        "id": 52657856438,
+        "url": "https://github.com/MortyYJT/LeapAshore/actions/runs/52657856438",
+        "status": "success",
+        "jobs": [
+          "deploy-scripts",
+          "advisor-eval",
+          "backend",
+          "web"
+        ]
+      },
+      "deploy": {
+        "id": 52658679717,
+        "url": "https://github.com/MortyYJT/LeapAshore/actions/runs/52658679717",
+        "status": "success",
+        "jobs": [
+          "plan",
+          "build",
+          "deploy"
+        ]
+      }
+    },
+    "release": {
+      "job": 162962024492,
+      "backupChecked": true,
+      "backupName": "db-backup-20261230-015924-pre-cd-67d0080.sql.gz",
+      "deployed": true,
+      "healthIssue": false,
+      "rollback": false,
+      "checkedAt": "2026-12-30T02:03:03+00:00",
+      "health": "ok",
+      "liveAuthVersion": 2,
+      "authQueryAnonymous": true,
+      "privateNoStore": true,
+      "privacyDescribesPasswordAndProfile": true
+    },
+    "anonymousBrowser": {
+      "origin": "https://leapashore.mortyyjt.site",
+      "screens": [
+        {
+          "width": 1280,
+          "modes": [
+            "password",
+            "email code",
+            "register with confirmation",
+            "reset with confirmation"
+          ],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "modes": [
+            "password",
+            "email code",
+            "register with confirmation",
+            "reset with confirmation"
+          ],
+          "errors": []
+        }
+      ],
+      "anonymous": true,
+      "writes": 0,
+      "checkedAt": "2026-12-30T02:03:08.477Z"
+    }
+  },
+  "window": {
+    "runs": [
+      "debug",
+      "release",
+      "installed"
+    ],
+    "checksPerRun": 54,
+    "passed": [
+      "school list",
+      "demo available",
+      "roadmap rules",
+      "evaluate local rules",
+      "overview action opens its checklist",
+      "collapse rail",
+      "expand rail",
+      "search panel",
+      "open roadmap",
+      "switch phase",
+      "open materials",
+      "reveal sources",
+      "open applications",
+      "open schools",
+      "combined filter",
+      "reset school filters",
+      "open school",
+      "open program",
+      "guest add requires sign-in",
+      "closing login cancels addition",
+      "catalog rules",
+      "visible sidebar sign-in",
+      "login form",
+      "default password sign-in",
+      "email sign-in without password",
+      "register with code and password",
+      "password recovery",
+      "change appearance",
+      "open advisor dock",
+      "expand advisor",
+      "keep draft on guest login",
+      "redock advisor",
+      "close advisor",
+      "full privacy notice",
+      "guest must sign in",
+      "registration form rejects empty credentials",
+      "small viewport",
+      "profile complete",
+      "institution matches directory",
+      "profile editor",
+      "legacy account can set a password",
+      "open background form",
+      "jump to added record",
+      "take remote status without writing",
+      "add record",
+      "tier calculation",
+      "isolate portfolio draft",
+      "set primary",
+      "discard draft",
+      "file chooser only on explicit request",
+      "wait for explicit advisor confirmation",
+      "start fresh conversation",
+      "clear private state",
+      "no rule evaluation errors"
+    ],
+    "installedScreenshots": {
+      "overview-moving": {
+        "sha256": "3b759c4edd58aed61ce0b8f64ab7a334937df341c466865883e69feb042e8e98",
+        "width": 1320,
+        "height": 856
+      },
+      "overview": {
+        "sha256": "7eeb92ef8ec5d3920767159814bb408b02c673c78f2a52ac3f7f2b754ffccc76",
+        "width": 1320,
+        "height": 856
+      },
+      "roadmap": {
+        "sha256": "88a53d329f89cd1465e9db3ad353b6bfac0269f4975e2c681bd7cc04ea06c0a6",
+        "width": 1320,
+        "height": 856
+      },
+      "materials": {
+        "sha256": "e1656c9495614cb864dcfa11523527dc7e2455d61f382b9ee8272801d49a967d",
+        "width": 1320,
+        "height": 856
+      },
+      "filtered": {
+        "sha256": "eab6b8368bbccdd30fdbf0bf1ff4e6a65c020ac58cc122b61508e0da9273b679",
+        "width": 1320,
+        "height": 856
+      },
+      "dock": {
+        "sha256": "d8633f1c77b477e62b447f845ac285521f14a5dd5f2bbc16641a9a3005b02b50",
+        "width": 1320,
+        "height": 856
+      },
+      "home-dark": {
+        "sha256": "6f7856b0b3910db6979378a4b3c2c5aa95da5faa85c4e2aa687af57c5d2690bc",
+        "width": 1024,
+        "height": 700
+      },
+      "record-edit": {
+        "sha256": "979cbb6516b1119e403ad598a9557d2c9f9e2f1f4cb7444cf271b0d986dc7595",
+        "width": 1320,
+        "height": 856
+      },
+      "advisor-confirm": {
+        "sha256": "cd9f9b5bf844e42582a05e9252a0c85345b0002d549d9aaddcb58f5e3af80b0f",
+        "width": 1320,
+        "height": 856
+      },
+      "login": {
+        "sha256": "e0c8aa6ecbca76cbfd87b8623742e3e043ff6cd8b2f78d3c2388a96834b90670",
+        "width": 1320,
+        "height": 856
+      },
+      "login-code": {
+        "sha256": "fddf6e72c18773d2b2929ca3bae4f8c434c3a5983d002c86b74e89f941314eb2",
+        "width": 1320,
+        "height": 856
+      },
+      "register": {
+        "sha256": "a1c1fcb91fbe6f79c51c36970f278f1120a80ae3e58b272f712858166b8abb45",
+        "width": 1320,
+        "height": 856
+      },
+      "register-narrow": {
+        "sha256": "30801defbdc31bf54577f5919c937bc234da48ef2869aa756f9f6bd2dc7e9126",
+        "width": 1024,
+        "height": 700
+      },
+      "forgot": {
+        "sha256": "f477c632346af08c33fd08b4d68c5859a925dd4fad03f4dab86c13417d8c1e3e",
+        "width": 1320,
+        "height": 856
+      },
+      "set-password": {
+        "sha256": "61ea2ed12980dcecc5ddaff98fd2a6e635c00b4b07bd243dd649d6065bf5be7b",
+        "width": 1320,
+        "height": 856
+      },
+      "nickname": {
+        "sha256": "197c87fc19e61d241fffe3db513e0aabff447006a262eb35d5571cda40639c6c",
+        "width": 1320,
+        "height": 856
+      }
+    }
+  },
+  "tests": {
+    "desktop": [
+      "AdvisorTests testAdvisorTransportReplay",
+      "BackendTests testIsolatedApplicantLifecycle",
+      "DesktopTests testPublicCatalogueAndAdvisorStatus",
+      "DesktopTests testReadOnlyGuardBeforeIO",
+      "DesktopTests testWireValues",
+      "IdentityTests testSeparateForms",
+      "IdentityTests testSharedIdentityAndRecovery",
+      "ReviewTests testSyntheticReviewAndRevoke"
+    ],
+    "existingSwiftTests": 11,
+    "failures": 0,
+    "skips": 0,
+    "anonymousPublicReads": "schools=287, programs in search=262, school programs=69, advisor configured=true",
+    "ephemeralLocalBackend": [
+      "replayed SSE chunks + citations + accept/decline + stop + disconnect + limit + history isolation",
+      "real login + cookies + five account reads",
+      "profile + reminders + create/retry/update/conflict/delete",
+      "undo + stale version protection + pre-existing record protection + material check/uncheck",
+      "catalogue + tiers + portfolio + primary",
+      "roadmap generation + task status",
+      "upload + revision + download + classify + submit",
+      "registration, password login, code login, avatar, conflict, recovery, revocation and clear",
+      "review queue + citation highlighting + verify/revoke + gap review"
+    ]
+  },
+  "limitations": [
+    "SSE replay only for generation, confirmation and stop.",
+    "No real account was used for acceptance. Mail was captured locally and no paid model was called.",
+    "No MiniSkydive integration in this bundle.",
+    "This is not Apple notarization."
+  ]
+}

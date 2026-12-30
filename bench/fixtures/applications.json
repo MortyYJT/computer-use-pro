@@ -1,0 +1,17 @@
+{
+  "profile": {
+    "schoolName": "云杉理工学院", "major": "软件工程", "educationLevel": "本科",
+    "gpaScore": 87, "gpaScale": 100, "englishScore": "IELTS 7.0",
+    "intake": "2028 年秋季", "targetDegree": "硕士", "targetField": "计算机科学"
+  },
+  "applications": [
+    { "id": "lake", "school": "湖畔大学", "name": "计算机科学硕士", "round": "第一轮", "days": 9,
+      "status": "applying", "items": ["成绩单", "个人简历", "语言成绩", "个人陈述"], "done": 4 },
+    { "id": "shore", "school": "北岸理工学院", "name": "数据科学硕士", "round": "第二轮", "days": 21,
+      "status": "applying", "items": ["成绩单", "语言成绩", "个人简历", "推荐信", "个人陈述"], "done": 3 },
+    { "id": "pine", "school": "松林大学", "name": "软件工程硕士", "round": "第一轮", "days": 36,
+      "status": "applying", "items": ["成绩单", "语言成绩", "项目经历", "推荐信"], "done": 2 },
+    { "id": "ocean", "school": "澄海大学", "name": "人工智能硕士", "round": "常规轮", "days": 54,
+      "status": "considering", "items": ["成绩单", "个人简历", "语言成绩"], "done": 1 }
+  ]
+}

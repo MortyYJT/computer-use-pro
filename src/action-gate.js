@@ -14,9 +14,14 @@ export class ActionGate {
     return this.state === 'ready' ? this.#ticket : null
   }
 
+  // A moved target invalidates a binding even when nobody paused the task.
+  invalidate() {
+    this.#ticket = Symbol()
+  }
+
   pause() {
     if (this.#state !== 'ready') return
-    this.#ticket = Symbol()
+    this.invalidate()
     this.#state = 'paused'
   }
 
@@ -38,7 +43,7 @@ export class ActionGate {
     if (ticket !== this.#ticket) return 'stale'
 
     // No await between the final check, consuming the ticket and issuing the action.
-    this.#ticket = Symbol()
+    this.invalidate()
     this.#inFlight = true
     try {
       await send()

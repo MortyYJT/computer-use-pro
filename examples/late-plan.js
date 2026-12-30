@@ -12,15 +12,20 @@ const old = gate.prepare()
 console.log('1. 请求填写上海。旧计划还在路上。')
 paused = true
 gate.pause()
-let city = '杭州'
+let city
 if (process.stdin.isTTY) {
   const line = createInterface({ input: process.stdin, output: process.stdout })
   try {
-    city = (await line.question('2. 你接管了。城市改成什么？按回车默认杭州 > ')).trim() || city
+    city = (await line.question('2. 你接管了。输入新的城市，留空结束演示 > ')).trim()
   } finally {
     line.close()
   }
+  if (!city) {
+    console.log('未指定新值，保持暂停，没有写入。')
+    process.exit(0)
+  }
 } else {
+  city = '杭州'
   console.log('2. 暂停，城市改成杭州。')
 }
 assert.equal(gate.resume(), true)

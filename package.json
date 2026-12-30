@@ -3,13 +3,34 @@
   "version": "0.1.0-dev.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "exports": {
     ".": "./src/index.js",
-    "./gate": "./src/action-gate.js"
+    "./gate": "./src/action-gate.js",
+    "./form": "./src/form/session.js",
+    "./surface": "./src/form/surface.js",
+    "./usage": "./src/usage.js"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
-    "demo": "node examples/late-plan.js"
-  }
+    "test": "node --test tests/*.test.js",
+    "test:mac-protocol": "python3 -IB bench/mac_check.py",
+    "test:demo": "node bench/demo.js",
+    "test:leap": "python3 scripts/check-leapashore.py",
+    "test:mini": "python3 scripts/check-leapashore.py --mini",
+    "test:leap-replay": "python3 scripts/replay-leapashore.py",
+    "bench:intent": "python3 bench/intent.py",
+    "bench:buttons": "node bench/miniwob.js",
+    "bench": "node bench/run.js",
+    "bench:vision": "node bench/vision.js",
+    "bench:model": "node bench/model.js",
+    "verify:controller": "node bench/verify.js bench/results/2026-12-30/controller --controller-only",
+    "verify:results": "node bench/verify.js bench/results/2026-12-28"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.61.1"
+  },
+  "license": "MIT"
 }

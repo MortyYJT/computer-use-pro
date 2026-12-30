@@ -1,31 +1,32 @@
-# Computer Use Pro · CUP
+# Computer Use Pro
 
-一个面向不同 Agent 的实时桌面操控插件。目标是让用户在 Mac 上交代一次任务，助手能跨应用执行，用户可以随时插话、修改要求或接管电脑。
+CUP is an experimental macOS computer-use plugin. Its controller tracks task revisions, rejects stale actions and blocks uncertain retries. This repository contains the plugin, a host adapter and synthetic evaluations. It does not ship a desktop application.
 
-**当前阶段**　产品讨论和离线实验。已有任务控制器和过期动作拦截。尚未提供可安装的 Agent 插件，也未接入真实键鼠、麦克风、屏幕或模型。
+The [LeapAshore macOS client](https://github.com/MortyYJT/LeapAshore/tree/main/macos/LeapAshore) lives in the product repository alongside the Web app and API. The released client does not load this plugin.
 
-## 从这里开始
+## Run the offline tests
 
-先读 [产品需求草案](docs/PRD.md)，再看 [Skydive 的演示与调研](docs/Skydive-产品调研.md)。下一步要共同确定宿主和 CUP 的分工。用一次从 Finder 到 Keynote 的任务讨论，先把目标、权限、实时纠正、手动接管和结果回报串起来。
-
-| 能力 | 想让用户做到什么 |
-| --- | --- |
-| 桌面交互 | 从对话或桌面直接唤起，随时暂停、接管和继续 |
-| 电脑操控 | 持续看见整个可见桌面，跨应用操作后核对结果 |
-| 实时语音 | 执行中用中文纠正，区分背景音和有效指令 |
-
-## 现在可以亲手验证
-
-使用 Node.js 22 或更新版本，无第三方依赖，无须安装任何 Agent。
+Use Node.js 22 or later. The controller tests require no account, model, microphone or desktop permissions.
 
 ```sh
-npm run demo
+npm ci
 npm test
+./node_modules/.bin/playwright-core install chromium --only-shell
+npm run bench -- 1 .local/ci
+node bench/verify.js .local/ci --controller-only
 ```
 
-演示只修改内存里的两个模拟表单。输入一个城市，观察暂停前发起的“上海”计划迟到时，哪份表单保住了你的修改。
+Each browser round uses 31 scenarios and two layouts. Some scenarios require a stop. The verifier checks the source digest, event order, individual outcomes and aggregate counts. This is a synthetic controller test, not a desktop task success rate.
 
-- [实验讲解](docs/01-暂停与过期动作.md) · [实验入口](examples/late-plan.js)
-- [任务控制器](src/index.js)负责限制同一实例的活动任务数。它还不能协调多个进程。
-- [动作检查](src/action-gate.js)拒绝过期计划。已交给系统的动作仍需要重新核验。
-- [验证计划](docs/验证计划.md) · [相关开源项目](docs/调研摘要.md)
+## Repository
+
+- [Core](src/) and [tests](tests/) cover action checks, task revisions, form state and usage accounting.
+- [Adapters](adapters/) contains the LeapAshore sandbox integration. Its application records and permission protocol belong to a test harness.
+- [Runtime](runtime/) contains an optional MiniSkydive experiment and a macOS Vision helper. The experiment observes a headless page, selects one of two targets and uses scripted form filling. It cannot take arbitrary instructions or operate the user's desktop.
+- [Evaluation notes](docs/验证计划.md) separate proposed scenarios from measured results. [Current handoff](docs/交接-2026-12-30-LeapAshore.md) explains the repository split.
+
+The optional protocol and MiniSkydive suites need a LeapAshore API environment, Docker, model assets and an Apple Silicon Mac. See the [integration guide](docs/LeapAshore-本机委托.md). They never run against production data. The old Hermes experiments and native demo are only in Git history.
+
+## License
+
+Original code is licensed under MIT. [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive/tree/f64c0325d63e551028caa061f39ce9ee43fbe7ef) is an optional external dependency under Apache-2.0. No upstream runtime checkout, model weights, school documents, credentials or Mac app binaries are distributed here. External data and model licenses apply separately.

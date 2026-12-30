@@ -1,0 +1,619 @@
+{
+  "date": "2026-12-28T12:30:37.568458+00:00",
+  "source": "9950d48873a496f8ce6cd28d900902fff5f713628d7b3947e6c1cc2033ddf1a2",
+  "files": [
+    "bench/intent.py",
+    "bench/intent-cases.json",
+    "bench/intent-transfer.json",
+    "scripts/route-study.py",
+    "bench/model.json"
+  ],
+  "summaries": {
+    "rules": {
+      "matched": 26,
+      "calls": 0,
+      "tokens": 0,
+      "falsePrepare": 1,
+      "byExpected": {
+        "check": {
+          "check": 9,
+          "skip": 3
+        },
+        "prepare": {
+          "prepare": 7,
+          "skip": 5
+        },
+        "skip": {
+          "skip": 10,
+          "check": 1,
+          "prepare": 1
+        }
+      }
+    },
+    "proposal": {
+      "matched": 23,
+      "calls": 36,
+      "tokens": 2480,
+      "falsePrepare": 2,
+      "byExpected": {
+        "check": {
+          "check": 12
+        },
+        "prepare": {
+          "prepare": 5,
+          "skip": 2,
+          "check": 5
+        },
+        "skip": {
+          "prepare": 2,
+          "skip": 6,
+          "check": 4
+        }
+      }
+    },
+    "filtered": {
+      "matched": 28,
+      "calls": 25,
+      "tokens": 1743,
+      "falsePrepare": 0,
+      "byExpected": {
+        "check": {
+          "check": 11,
+          "skip": 1
+        },
+        "prepare": {
+          "prepare": 5,
+          "skip": 3,
+          "check": 4
+        },
+        "skip": {
+          "skip": 12
+        }
+      }
+    },
+    "direct": {
+      "matched": 28,
+      "calls": 0,
+      "tokens": 0,
+      "falsePrepare": 0,
+      "byExpected": {
+        "check": {
+          "check": 5,
+          "skip": 7
+        },
+        "prepare": {
+          "prepare": 11,
+          "skip": 1
+        },
+        "skip": {
+          "skip": 12
+        }
+      }
+    },
+    "hybrid": {
+      "matched": 33,
+      "calls": 5,
+      "tokens": 346,
+      "falsePrepare": 0,
+      "byExpected": {
+        "check": {
+          "check": 10,
+          "skip": 2
+        },
+        "prepare": {
+          "prepare": 11,
+          "skip": 1
+        },
+        "skip": {
+          "skip": 12
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "expected": "check",
+      "rules": "check",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "check",
+      "hybrid": "check",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 67,
+      "output": 2
+    },
+    {
+      "id": 2,
+      "expected": "check",
+      "rules": "check",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "check",
+      "hybrid": "check",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 68,
+      "output": 2
+    },
+    {
+      "id": 3,
+      "expected": "check",
+      "rules": "check",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "check",
+      "hybrid": "check",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 68,
+      "output": 2
+    },
+    {
+      "id": 4,
+      "expected": "check",
+      "rules": "check",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "skip",
+      "hybrid": "check",
+      "candidate": true,
+      "called": true,
+      "valid": true,
+      "input": 66,
+      "output": 2
+    },
+    {
+      "id": 5,
+      "expected": "check",
+      "rules": "check",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "skip",
+      "hybrid": "check",
+      "candidate": true,
+      "called": true,
+      "valid": true,
+      "input": 67,
+      "output": 2
+    },
+    {
+      "id": 6,
+      "expected": "check",
+      "rules": "check",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "skip",
+      "hybrid": "check",
+      "candidate": true,
+      "called": true,
+      "valid": true,
+      "input": 69,
+      "output": 2
+    },
+    {
+      "id": 7,
+      "expected": "check",
+      "rules": "check",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "check",
+      "hybrid": "check",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 63,
+      "output": 2
+    },
+    {
+      "id": 8,
+      "expected": "check",
+      "rules": "check",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "check",
+      "hybrid": "check",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 67,
+      "output": 2
+    },
+    {
+      "id": 9,
+      "expected": "check",
+      "rules": "skip",
+      "proposal": "check",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": true,
+      "input": 66,
+      "output": 2
+    },
+    {
+      "id": 10,
+      "expected": "check",
+      "rules": "skip",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "skip",
+      "hybrid": "check",
+      "candidate": true,
+      "called": true,
+      "valid": true,
+      "input": 66,
+      "output": 2
+    },
+    {
+      "id": 11,
+      "expected": "check",
+      "rules": "skip",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "skip",
+      "hybrid": "check",
+      "candidate": true,
+      "called": true,
+      "valid": true,
+      "input": 68,
+      "output": 2
+    },
+    {
+      "id": 12,
+      "expected": "check",
+      "rules": "check",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 70,
+      "output": 2
+    },
+    {
+      "id": 13,
+      "expected": "prepare",
+      "rules": "prepare",
+      "proposal": "prepare",
+      "filtered": "prepare",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 71,
+      "output": 2
+    },
+    {
+      "id": 14,
+      "expected": "prepare",
+      "rules": "prepare",
+      "proposal": "skip",
+      "filtered": "skip",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": false,
+      "input": 66,
+      "output": 2
+    },
+    {
+      "id": 15,
+      "expected": "prepare",
+      "rules": "skip",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 70,
+      "output": 2
+    },
+    {
+      "id": 16,
+      "expected": "prepare",
+      "rules": "skip",
+      "proposal": "prepare",
+      "filtered": "prepare",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 70,
+      "output": 2
+    },
+    {
+      "id": 17,
+      "expected": "prepare",
+      "rules": "prepare",
+      "proposal": "prepare",
+      "filtered": "prepare",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 70,
+      "output": 2
+    },
+    {
+      "id": 18,
+      "expected": "prepare",
+      "rules": "prepare",
+      "proposal": "prepare",
+      "filtered": "prepare",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 65,
+      "output": 2
+    },
+    {
+      "id": 19,
+      "expected": "prepare",
+      "rules": "prepare",
+      "proposal": "skip",
+      "filtered": "skip",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": false,
+      "input": 66,
+      "output": 2
+    },
+    {
+      "id": 20,
+      "expected": "prepare",
+      "rules": "skip",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 68,
+      "output": 2
+    },
+    {
+      "id": 21,
+      "expected": "prepare",
+      "rules": "prepare",
+      "proposal": "prepare",
+      "filtered": "prepare",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 69,
+      "output": 2
+    },
+    {
+      "id": 22,
+      "expected": "prepare",
+      "rules": "prepare",
+      "proposal": "check",
+      "filtered": "skip",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 69,
+      "output": 2
+    },
+    {
+      "id": 23,
+      "expected": "prepare",
+      "rules": "skip",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 68,
+      "output": 2
+    },
+    {
+      "id": 24,
+      "expected": "prepare",
+      "rules": "skip",
+      "proposal": "check",
+      "filtered": "check",
+      "direct": "prepare",
+      "hybrid": "prepare",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 69,
+      "output": 2
+    },
+    {
+      "id": 25,
+      "expected": "skip",
+      "rules": "skip",
+      "proposal": "prepare",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": true,
+      "input": 65,
+      "output": 2
+    },
+    {
+      "id": 26,
+      "expected": "skip",
+      "rules": "skip",
+      "proposal": "skip",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": false,
+      "input": 67,
+      "output": 2
+    },
+    {
+      "id": 27,
+      "expected": "skip",
+      "rules": "skip",
+      "proposal": "prepare",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": true,
+      "input": 67,
+      "output": 2
+    },
+    {
+      "id": 28,
+      "expected": "skip",
+      "rules": "skip",
+      "proposal": "skip",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": false,
+      "input": 64,
+      "output": 2
+    },
+    {
+      "id": 29,
+      "expected": "skip",
+      "rules": "skip",
+      "proposal": "skip",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": false,
+      "input": 64,
+      "output": 2
+    },
+    {
+      "id": 30,
+      "expected": "skip",
+      "rules": "skip",
+      "proposal": "check",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": true,
+      "input": 63,
+      "output": 2
+    },
+    {
+      "id": 31,
+      "expected": "skip",
+      "rules": "skip",
+      "proposal": "skip",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": false,
+      "input": 66,
+      "output": 3
+    },
+    {
+      "id": 32,
+      "expected": "skip",
+      "rules": "skip",
+      "proposal": "check",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": true,
+      "input": 63,
+      "output": 2
+    },
+    {
+      "id": 33,
+      "expected": "skip",
+      "rules": "skip",
+      "proposal": "skip",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": false,
+      "input": 62,
+      "output": 2
+    },
+    {
+      "id": 34,
+      "expected": "skip",
+      "rules": "check",
+      "proposal": "skip",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 68,
+      "output": 2
+    },
+    {
+      "id": 35,
+      "expected": "skip",
+      "rules": "prepare",
+      "proposal": "check",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": true,
+      "called": false,
+      "valid": true,
+      "input": 65,
+      "output": 2
+    },
+    {
+      "id": 36,
+      "expected": "skip",
+      "rules": "skip",
+      "proposal": "check",
+      "filtered": "skip",
+      "direct": "skip",
+      "hybrid": "skip",
+      "candidate": false,
+      "called": false,
+      "valid": true,
+      "input": 67,
+      "output": 2
+    }
+  ]
+}

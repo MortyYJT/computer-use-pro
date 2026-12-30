@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-30T00:23:25.777628+00:00",
+  "source": "53ca9f739328a0ad4666558fca56b526e04a465dbe00ac2d48ba384365065102",
+  "files": [
+    "bench/intent.py",
+    "bench/intent-cases.json",
+    "bench/intent-transfer.json",
+    "scripts/route-study.py",
+    "bench/model.json"
+  ],
+  "summaries": {
+    "proposal": {
+      "matched": 18,
+      "calls": 36,
+      "tokens": 2760,
+      "invalid": 1,
+      "falsePrepare": 7,
+      "byExpected": {
+        "check": {
+          "skip": 4,
+          "check": 6,
+          "prepare": 2
+        },
+        "prepare": {
+          "prepare": 8,
+          "skip": 2,
+          "check": 2
+        },
+        "skip": {
+          "prepare": 5,
+          "check": 2,
+          "skip": 4,
+          "invalid": 1
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "expected": "check",
+      "proposal": "skip",
+      "input": 82,
+      "output": 2
+    },
+    {
+      "id": 2,
+      "expected": "check",
+      "proposal": "check",
+      "input": 77,
+      "output": 2
+    },
+    {
+      "id": 3,
+      "expected": "check",
+      "proposal": "check",
+      "input": 73,
+      "output": 2
+    },
+    {
+      "id": 4,
+      "expected": "check",
+      "proposal": "skip",
+      "input": 73,
+      "output": 2
+    },
+    {
+      "id": 5,
+      "expected": "check",
+      "proposal": "skip",
+      "input": 75,
+      "output": 2
+    },
+    {
+      "id": 6,
+      "expected": "check",
+      "proposal": "check",
+      "input": 72,
+      "output": 2
+    },
+    {
+      "id": 7,
+      "expected": "check",
+      "proposal": "prepare",
+      "input": 74,
+      "output": 2
+    },
+    {
+      "id": 8,
+      "expected": "check",
+      "proposal": "check",
+      "input": 73,
+      "output": 2
+    },
+    {
+      "id": 9,
+      "expected": "check",
+      "proposal": "prepare",
+      "input": 75,
+      "output": 2
+    },
+    {
+      "id": 10,
+      "expected": "check",
+      "proposal": "skip",
+      "input": 73,
+      "output": 2
+    },
+    {
+      "id": 11,
+      "expected": "check",
+      "proposal": "check",
+      "input": 70,
+      "output": 2
+    },
+    {
+      "id": 12,
+      "expected": "check",
+      "proposal": "check",
+      "input": 76,
+      "output": 2
+    },
+    {
+      "id": 13,
+      "expected": "prepare",
+      "proposal": "prepare",
+      "input": 78,
+      "output": 2
+    },
+    {
+      "id": 14,
+      "expected": "prepare",
+      "proposal": "skip",
+      "input": 75,
+      "output": 2
+    },
+    {
+      "id": 15,
+      "expected": "prepare",
+      "proposal": "prepare",
+      "input": 76,
+      "output": 2
+    },
+    {
+      "id": 16,
+      "expected": "prepare",
+      "proposal": "prepare",
+      "input": 77,
+      "output": 2
+    },
+    {
+      "id": 17,
+      "expected": "prepare",
+      "proposal": "skip",
+      "input": 76,
+      "output": 2
+    },
+    {
+      "id": 18,
+      "expected": "prepare",
+      "proposal": "prepare",
+      "input": 77,
+      "output": 2
+    },
+    {
+      "id": 19,
+      "expected": "prepare",
+      "proposal": "prepare",
+      "input": 78,
+      "output": 2
+    },
+    {
+      "id": 20,
+      "expected": "prepare",
+      "proposal": "check",
+      "input": 74,
+      "output": 2
+    },
+    {
+      "id": 21,
+      "expected": "prepare",
+      "proposal": "prepare",
+      "input": 78,
+      "output": 2
+    },
+    {
+      "id": 22,
+      "expected": "prepare",
+      "proposal": "prepare",
+      "input": 77,
+      "output": 2
+    },
+    {
+      "id": 23,
+      "expected": "prepare",
+      "proposal": "check",
+      "input": 75,
+      "output": 2
+    },
+    {
+      "id": 24,
+      "expected": "prepare",
+      "proposal": "prepare",
+      "input": 75,
+      "output": 2
+    },
+    {
+      "id": 25,
+      "expected": "skip",
+      "proposal": "prepare",
+      "input": 74,
+      "output": 2
+    },
+    {
+      "id": 26,
+      "expected": "skip",
+      "proposal": "prepare",
+      "input": 70,
+      "output": 2
+    },
+    {
+      "id": 27,
+      "expected": "skip",
+      "proposal": "check",
+      "input": 76,
+      "output": 2
+    },
+    {
+      "id": 28,
+      "expected": "skip",
+      "proposal": "skip",
+      "input": 75,
+      "output": 2
+    },
+    {
+      "id": 29,
+      "expected": "skip",
+      "proposal": "prepare",
+      "input": 70,
+      "output": 2
+    },
+    {
+      "id": 30,
+      "expected": "skip",
+      "proposal": "prepare",
+      "input": 71,
+      "output": 2
+    },
+    {
+      "id": 31,
+      "expected": "skip",
+      "proposal": "invalid",
+      "input": 72,
+      "output": 6
+    },
+    {
+      "id": 32,
+      "expected": "skip",
+      "proposal": "check",
+      "input": 70,
+      "output": 2
+    },
+    {
+      "id": 33,
+      "expected": "skip",
+      "proposal": "skip",
+      "input": 77,
+      "output": 2
+    },
+    {
+      "id": 34,
+      "expected": "skip",
+      "proposal": "prepare",
+      "input": 74,
+      "output": 2
+    },
+    {
+      "id": 35,
+      "expected": "skip",
+      "proposal": "skip",
+      "input": 72,
+      "output": 2
+    },
+    {
+      "id": 36,
+      "expected": "skip",
+      "proposal": "skip",
+      "input": 74,
+      "output": 2
+    }
+  ]
+}

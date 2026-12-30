@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Computer Use Pro · 表单接管演示</title>
+<style>/* CUP_STYLE */</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m10-6-10-5 4 10 2-4Z"/></svg></span>Computer Use Pro</div><div class="isolated">本地演示　/　虚构申请资料</div></header>
+<main>
+<div class="hero"><div><h1>填好申请，先别提交</h1><p>试着中途改口，或亲手改一段文字，观察 CUP 如何接着做。</p></div><button id="reset">重新开始</button></div>
+<div class="grid">
+<section class="panel"><div class="top"><b>实习申请表</b><span id="pageTitle">第 1 页 / 共 2 页</span></div><div id="sheet"></div></section>
+<aside class="panel">
+<div class="top"><b>任务控制</b><span id="state" class="state" role="status">待开始</span></div>
+<div class="body">
+<p id="summary">上海 · 浦东新区　填到预览页为止</p>
+<div id="progress"><div id="fill" style="width:0%"></div></div>
+<div class="metrics"><span id="count">已核对 0 / 12</span><span id="edits">保留手改 0</span><span id="submits">提交尝试 0</span></div>
+<div class="actions">
+<button id="start" class="primary">开始填写</button>
+<button id="revise">改为杭州 · 西湖区</button>
+<button id="pause">暂停</button>
+<button id="takeover">我要接管</button>
+<button id="cancel">终止任务</button>
+</div>
+<p class="tip" id="hint"></p>
+</div>
+<div class="events"><strong>最近操作</strong><ol id="events" aria-live="polite"></ol></div>
+</aside>
+</div>
+</main>
+<footer>仅操作本页控件，数据不外发。使用规则匹配和演示延时，不调用模型，不监听麦克风，不访问其他窗口。重置后清除本轮记录。</footer>
+<script>/* CUP_BUNDLE */</script>
+</body>
+</html>

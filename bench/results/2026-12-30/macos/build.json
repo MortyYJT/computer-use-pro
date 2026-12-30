@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-30T00:25:07.608857+00:00",
+  "signed": "local ad hoc, codesign --verify --strict",
+  "version": "0.1.0",
+  "bundle": "site.mortyyjt.leapashore.mac",
+  "binarySHA256": "94c5b8380f12b6504b7a8fc7908709471dcdc39b60aabf521257a2a6be87b613",
+  "swiftTests": [
+    "AccountTests.testCreateKeyAndWriteConflict",
+    "AccountTests.testDifferentAccountRejected",
+    "AccountTests.testLogoutAndAccountIsolation",
+    "WorkspaceTests.testBeijingDayAndYearBoundary",
+    "WorkspaceTests.testConflictingEditAndStaleDelegation",
+    "WorkspaceTests.testCorruptWorkspaceIsPreservedUntilReset",
+    "WorkspaceTests.testFixtureMustMatchAndBeActive",
+    "WorkspaceTests.testInvalidReceiptsNeverCountAsSuccess",
+    "WorkspaceTests.testOnlyHTTPSWebLinks",
+    "WorkspaceTests.testRequiresEveryCurrentChecklistItem",
+    "WorkspaceTests.testSameProgramAddedOnceAndIsNeverDelegated"
+  ],
+  "node": {
+    "tests": 46,
+    "failed": 0
+  },
+  "sources": {
+    "bench/mac_check.py": "b9c91ff6509588fb8d5aade741ecf49374d3bec71d0bc59e26848c48aaccda65",
+    "bench/mac_session.py": "d4775980ae8b871aabe319922ea6e4e27105fe1864f2142c15b96fdbe3593acf",
+    "macos/LeapAshore/Package.swift": "4f29696ffb1a8de41e2658aa9b0686b18e92a5e4b8002f9b40f372f7b83e2062",
+    "macos/LeapAshore/Resources/Demo.json": "587133044a165cb83bb5b4cbbe73de1346b81f1698807a6acd38ad2502989f2c",
+    "macos/LeapAshore/Resources/Info.plist": "6bda989c0f2885451e1bf640fbbee87401a47d57ad4cc8a19e68287ab20868dc",
+    "macos/LeapAshore/Sources/LeapAshore/Account.swift": "98b6f53f6ff3cf731468b20d41ec56674aba77bfe7cb040080df752a4455e3fd",
+    "macos/LeapAshore/Sources/LeapAshore/Advisor.swift": "7502cea562ccfed7d685040089f4b38cd595df2c858645c6467f77757d6d7f97",
+    "macos/LeapAshore/Sources/LeapAshore/Applications.swift": "4daaca2f3c680078908b8ae91829b73214fb1c45a540994e5ce223dde83059c4",
+    "macos/LeapAshore/Sources/LeapAshore/Computer.swift": "03cb0a96b5cf4c5aa86117a3d90228e4c63190a739fcc7e280f39b6cb8733e49",
+    "macos/LeapAshore/Sources/LeapAshore/Conversation.swift": "811885e62d02a5ef8b13e86744356ac5763b8cad4f5e0fe531e29e3b674c40e0",
+    "macos/LeapAshore/Sources/LeapAshore/Design.swift": "9bdcd7a5159ca11b1b857bfd542137f8af800bc47e713bf4693bf0c5455fdb43",
+    "macos/LeapAshore/Sources/LeapAshore/Domain.swift": "e0c35be2d7af0fd4f5c9c9f5357cc60a26e8d6bb79f9d9613eb813a5948b1be5",
+    "macos/LeapAshore/Sources/LeapAshore/LeapAshoreApp.swift": "7e04319561a20420cbd0fca3b2f503c379c98073854899060fd3bd46639fcb00",
+    "macos/LeapAshore/Sources/LeapAshore/Library.swift": "39a89d2bf2175e221cf2e015acef8833cf452a6f395eec53d043a060a9857501",
+    "macos/LeapAshore/Sources/LeapAshore/NativeCheck.swift": "a5ca9684674d4d5bc962a69d6741d92e8a12e8a593dc11a3becbbba5d4293b55",
+    "macos/LeapAshore/Sources/LeapAshore/Overview.swift": "db49d2ffb49ead8b06e2f64f89d609e68c574c858cf6b6f6628bb6563cc27d29",
+    "macos/LeapAshore/Sources/LeapAshore/Preview.swift": "65a42421faa577bee174e56c114f5ecdfd0104b4e843ed457a39f45637183f1a",
+    "macos/LeapAshore/Sources/LeapAshore/Service.swift": "3cc1223c255f0ad9becbcc3ba27d0a281eb9de4ec8db2bd427fe0e3a417b0298",
+    "macos/LeapAshore/Sources/LeapAshore/Workbench.swift": "ff96ff13d8d96280270a4353913e97d469c26861968b6f6f5e5c99591b711790",
+    "macos/LeapAshore/Sources/LeapAshore/WorkspaceModel.swift": "54a22ddf7d2b6f0108df56e338b9f6ae3bd8df9aee4850718ce0740d24c28c8d",
+    "macos/LeapAshore/Tests/LeapAshoreTests/WorkspaceTests.swift": "9a792aa0de58d5d9ad199ab528ce28148e508cb3af69f109e39fdb2a51517864",
+    "macos/LeapAshore/Tools/bundle.sh": "4da97152dfe9601480a175e3c47ed21822a290414144c61efff5ee15915580cd",
+    "macos/LeapAshore/Tools/catalogue.py": "bedb3782c1565e1f51b76fc3c8d1d6a43c9b841213d40b48bf3400c3ef58c9fc",
+    "macos/LeapAshore/Tools/icon.swift": "94f7a61d7caa0f44f6b41cc73e8d3cb9b42fbe1b311718737555c6d6e537c866",
+    "macos/LeapAshore/Tools/verify.sh": "f8a7ffe48943ec57fd9191eb787ca2216777df93ed425c9eea3617e89816d4bd",
+    "plugins/leapashore_cup/mini.py": "9d61a47673d27845d8984186048c47cfd05ff2d243b832d83bffa5e1637469e3",
+    "scripts/check-leapashore.py": "8b919080deb352f593b90c67ba270d0e3b92ceabb008892d762a25b21376481e",
+    "scripts/mini_preview.py": "e9fd8804730c2dfbf96bbb53d04e59999e04a762084e950b6f28e96ec6647336",
+    "scripts/route-study.py": "353a3708e4f6f329a91032e04af56d2419344439a710cb6caacc2d10f81be800"
+  },
+  "renders": {
+    "docs/images/leapashore-mac/advisor-result.png": "aa028a41d40aeec25e943eb2876f029f37d39c66dafd1ff8df15423e029d1d67",
+    "docs/images/leapashore-mac/approval.png": "cf99c9b68f1b54d9e7b8f7f89c113555c4a1361983937ab571fff510d5bc9bf0",
+    "docs/images/leapashore-mac/overview.png": "a43a2dc5f4b5075abf2711cc2644aa4f64f9e4ad7baae9a473981e5c844f9c29",
+    "docs/images/leapashore-mac/verified.png": "a49671abb517bea4d38fa5a7b039347f4c20cb34070f39a9c8ff5ea55a480092"
+  }
+}

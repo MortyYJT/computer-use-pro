@@ -1,0 +1,42 @@
+{
+  "passed": [
+    "await-confirmation",
+    "no-other-application",
+    "no-other-confirmation",
+    "invalid-approval",
+    "no-submit-parameter",
+    "decline",
+    "decline-final",
+    "double-click",
+    "preview-12",
+    "application-unchanged",
+    "already-confirmed",
+    "new-graph-restores-pending",
+    "stale-application",
+    "stale-profile",
+    "missing-transcript",
+    "missing-gpa",
+    "no-spurious-launch",
+    "receipt-is-not-completion",
+    "unknown-never-retried",
+    "strict-evidence-types"
+  ],
+  "checks": 20,
+  "realPreviews": 2,
+  "host": null,
+  "audits": [
+    {
+      "usage": [],
+      "vision": true
+    },
+    {
+      "usage": [],
+      "vision": true
+    }
+  ],
+  "routes": {},
+  "langgraph": "1.2.9",
+  "database": "pgvector/pgvector:pg16",
+  "leapashore": "e4f38e6fb127338de9d53e1d1559a57c91f156f1",
+  "workingTree": "local, including pending changes"
+}
