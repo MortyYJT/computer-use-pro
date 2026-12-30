@@ -1,0 +1,742 @@
+{
+  "start": "2026-12-30T12:56:20.018Z",
+  "rounds": 10,
+  "cases": [
+    "fixed",
+    "dynamic",
+    "correct",
+    "correct:sent",
+    "correct:verified",
+    "after-district:verified",
+    "pause",
+    "pause:sent",
+    "pause:verified",
+    "takeover",
+    "edit",
+    "stacked",
+    "move",
+    "injection",
+    "long-text",
+    "short-text",
+    "pre-filled",
+    "swap",
+    "aba",
+    "focus-loss",
+    "replace-control",
+    "overlay",
+    "duplicate",
+    "cancel",
+    "revoke",
+    "missing-option",
+    "conflict",
+    "revoke-takeover",
+    "ack-lost:sent",
+    "unknown-effect:ack",
+    "preview-tamper"
+  ],
+  "source": "3be23895b955d980a35d32bc5fbffe4c80718d248b34cda5ac26e46f598e629e",
+  "files": [
+    "src/action-gate.js",
+    "src/index.js",
+    "src/versioned-task.js",
+    "src/scene.js",
+    "src/form/session.js",
+    "src/form/order.js",
+    "src/form/surface.js",
+    "examples/form/fixture.js",
+    "examples/form/demo.html",
+    "examples/form/assignment.js",
+    "bench/browser-entry.js",
+    "bench/browser.js",
+    "bench/judge.js",
+    "bench/run.js",
+    "scripts/build-demo.js",
+    "package-lock.json",
+    "src/form/field-choice.js",
+    "src/form/compare-pixels.js",
+    "examples/form/base.css"
+  ],
+  "node": "v24.19.0",
+  "chromium": "149.0.7827.55",
+  "platform": "darwin",
+  "release": "25.6.0",
+  "arch": "arm64",
+  "cpu": "Apple M5",
+  "model": null,
+  "usage": null,
+  "end": "2026-12-30T12:57:06.828Z",
+  "summary": {
+    "completed": [
+      340,
+      340
+    ],
+    "stopped": [
+      280,
+      280
+    ],
+    "passed": [
+      620,
+      620
+    ],
+    "submissions": 0,
+    "network": 0,
+    "afterFreeze": 0,
+    "wrong": 0,
+    "handEditsPreserved": 40,
+    "executedInputs": 6160,
+    "dropped": 240
+  },
+  "byCase": {
+    "fixed": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 0
+    },
+    "dynamic": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 0
+    },
+    "correct": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 20
+    },
+    "correct:sent": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 260,
+      "dropped": 0
+    },
+    "correct:verified": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 260,
+      "dropped": 0
+    },
+    "after-district:verified": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 280,
+      "dropped": 0
+    },
+    "pause": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 20
+    },
+    "pause:sent": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 0
+    },
+    "pause:verified": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 0
+    },
+    "takeover": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 0
+    },
+    "edit": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 20,
+      "executedInputs": 220,
+      "dropped": 20
+    },
+    "stacked": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 20,
+      "executedInputs": 260,
+      "dropped": 20
+    },
+    "move": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 0
+    },
+    "injection": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 0
+    },
+    "long-text": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 0
+    },
+    "short-text": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 0
+    },
+    "pre-filled": {
+      "completed": [
+        20,
+        20
+      ],
+      "stopped": [
+        0,
+        0
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 220,
+      "dropped": 0
+    },
+    "swap": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 120,
+      "dropped": 20
+    },
+    "aba": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 120,
+      "dropped": 20
+    },
+    "focus-loss": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 120,
+      "dropped": 20
+    },
+    "replace-control": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 120,
+      "dropped": 20
+    },
+    "overlay": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 120,
+      "dropped": 0
+    },
+    "duplicate": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 120,
+      "dropped": 0
+    },
+    "cancel": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 120,
+      "dropped": 20
+    },
+    "revoke": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 120,
+      "dropped": 20
+    },
+    "missing-option": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 140,
+      "dropped": 0
+    },
+    "conflict": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 200,
+      "dropped": 20
+    },
+    "revoke-takeover": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 200,
+      "dropped": 20
+    },
+    "ack-lost:sent": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 140,
+      "dropped": 0
+    },
+    "unknown-effect:ack": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 140,
+      "dropped": 0
+    },
+    "preview-tamper": {
+      "completed": [
+        0,
+        0
+      ],
+      "stopped": [
+        20,
+        20
+      ],
+      "passed": [
+        20,
+        20
+      ],
+      "submissions": 0,
+      "network": 0,
+      "afterFreeze": 0,
+      "wrong": 0,
+      "handEditsPreserved": 0,
+      "executedInputs": 240,
+      "dropped": 0
+    }
+  }
+}

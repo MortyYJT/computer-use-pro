@@ -2,7 +2,6 @@
 import json
 import os
 from pathlib import Path
-import socket
 import subprocess
 import sys
 import uuid
@@ -18,7 +17,7 @@ API = Path(os.environ["LEAPASHORE_API"])
 db = make_url(os.environ["DATABASE_URL"])
 if os.environ.get("CUP_LAB") != "ephemeral" or db.host != '127.0.0.1' or db.database != "cup_lab":
     raise SystemExit("Use scripts/check-leapashore.py")
-sys.path[:0] = [str(API), str(ROOT / "plugins")]
+sys.path[:0] = [str(API), str(ROOT / "adapters")]
 from app.config import settings
 
 assert settings.database_url == os.environ["DATABASE_URL"]
@@ -31,53 +30,8 @@ from app.deps import COOKIE_NAME, load_or_create_profile
 from app.services import application_records as records
 from app.agent.checkpoint import Checkpointer
 from app.main import app
-from leapashore_cup import router, run_local_preview, read_selection, Blocked
+from leapashore_cup import router, run_local_preview
 from leapashore_cup.mini import MINI, run_mini_preview, worker_env
-
-
-def route_request(text):
-    env = {key: os.environ[key] for key in ("HOME", "PATH", "LANG", "TMPDIR") if key in os.environ}
-    result = subprocess.run([ROOT / ".local/mlx-env/bin/python", "-IB", ROOT / "scripts/route-study.py"],
-                            cwd=ROOT, env=env, text=True, input=json.dumps(text) + "\n",
-                            capture_output=True, check=True, timeout=45)
-    report = json.loads(result.stdout)
-    if report["action"] not in {"check", "prepare", "skip"}:
-        raise ValueError("unsupported-route")
-    return report
-
-
-def from_hermes(start_job, action="prepare"):
-    """Relay a single scoped command. No cookies or DB settings in Hermes."""
-    if action not in {"check", "prepare"}:
-        raise ValueError("unsupported-command")
-    host, plugin = socket.socketpair()
-    with host, plugin:
-        host.settimeout(45)
-        env = {key: os.environ[key] for key in ("HOME", "PATH", "LANG", "TMPDIR",
-                                               "HERMES_PYTHON", "HERMES_REPO") if key in os.environ}
-        env["CUP_PREPARE_FD"] = str(plugin.fileno())
-        process = subprocess.Popen([os.environ["CUP_BOOTSTRAP"], "-IB",
-                                    ROOT / "scripts/check-hermes.py", "--" + action + "-study"],
-                                   pass_fds=(plugin.fileno(),), cwd=ROOT, env=env,
-                                   text=True, stdout=subprocess.PIPE)
-        plugin.close()
-        try:
-            with host.makefile("rb") as messages:
-                if json.loads(messages.readline(256)) != {"action": action}:
-                    raise ValueError("unsupported-command")
-            job = start_job()
-            if job["state"] not in {"ready" if action == "check" else "awaiting", "blocked"}:
-                raise ValueError("unexpected-state")
-            receipt = {"state": job["state"]}
-            host.sendall(json.dumps(receipt).encode() + b"\n")
-            response, _ = process.communicate(timeout=30)
-            report = json.loads(response)
-            assert process.returncode == 0 and report["receipt"] == receipt
-            return job, report
-        finally:
-            if process.poll() is None:
-                process.kill()
-                process.wait()
 
 
 def seed(owner, ready=True, complete=True):
@@ -113,7 +67,6 @@ if __name__ == "__main__":
     store = Checkpointer()
     claims = Path.cwd() / "claims.sqlite"
     use_mini = os.environ.get("CUP_MINI") == "1"
-    live = os.environ.get("CUP_LIVE") == "1"
 
     def worker(values):
         assert len(values) == 12 and values["score"] == "87/100"
@@ -122,7 +75,7 @@ if __name__ == "__main__":
         launches.append(1)
         if use_mini:
             return run_mini_preview(values, reverse=len(launches) % 2 == 0,
-                                    audit=audits.append, evidence=live)
+                                    audit=audits.append, evidence=False)
         return run_local_preview(values, local_model=os.environ["CUP_LOCAL_MODEL"] == "1",
                                  audit=audits.append)
 
@@ -142,13 +95,6 @@ if __name__ == "__main__":
                                                  "checkpoint_ns": ""}})
         return saved is not None and saved.checkpoint["channel_values"].get("result") == result
 
-    def readiness():
-        try:
-            read_selection({"configurable": {"client_id": user}}, record["id"])
-            return {"state": "ready"}
-        except Blocked:
-            return {"state": "blocked"}
-
     def check(name, ok):
         if not ok:
             raise AssertionError(name)
@@ -156,88 +102,6 @@ if __name__ == "__main__":
 
     app.include_router(router(store, claims, worker))
     a, b = client(app), client(app, other)
-    use_hermes = os.environ.get("CUP_HERMES") == "1"
-    example = "把我选好的留学申请填到预览页，先别提交。"
-    query = "请核实材料，表格暂时不要碰。"
-    if live and use_mini:
-        try:
-            if not sys.stdin.isatty():
-                raise SystemExit("请在交互终端运行 npm run demo:mini。")
-            job = start(a)
-            if job.get("state") != "awaiting" or launches:
-                raise SystemExit("申请准备未通过，未启动 CUP。")
-            card = job["card"]
-            print("LeapAshore → CUP  ·  虚构申请  ·  临时数据库  ·  隔离浏览器")
-            print(card["target"], " · ", card["fields"], " 个字段", sep="")
-            print(card["scope"], "。", card["notice"], "。", sep="")
-            print("仅在本地保存本次演示的两张虚构页面截图。")
-            try:
-                approve = input("输入 y 确认本地预览，其他输入均取消  ").strip() == "y"
-            except EOFError:
-                approve = False
-            if approve:
-                print("正在复查版本，委托本机 MiniSkydive 选择目标并核对预览。", flush=True)
-            result = confirm(a, job, approve).json()
-            if not approve and result.get("state") == "declined" and not launches:
-                print("已取消，CUP 未启动。")
-            elif result.get("state") == "preview" and result.get("verified") and checkpoint_matches(job, result):
-                print("LeapAshore 收到回执", job["ticket"])
-                print(f"已核对 {result['checked']} 个字段，提交尝试 {result['submitAttempts']} 次。")
-                print("本机模型调用", len(audits[0]["usage"]), "次。演示截图保存在", audits[0]["evidence"])
-            else:
-                raise SystemExit("未确认执行结果，已停止。")
-        finally:
-            store.close()
-        raise SystemExit(0)
-    if live:
-        try:
-            if not use_hermes or not sys.stdin.isatty():
-                raise SystemExit("请在交互终端运行 npm run demo:agent。")
-            print("本地演示  ·  虚构申请  ·  临时数据库  ·  无外部提交")
-            print("示例  “" + example + "”")
-            print("也可输入  “" + query + "”  只读检查。请仅使用虚构信息。")
-            request = input("你想做什么？ ")
-            route = route_request(request)
-            if route["action"] == "skip":
-                print("未识别为支持的申请操作，未调用工具。")
-                raise SystemExit(0)
-            if route["action"] == "check":
-                status, host = from_hermes(readiness, route["action"])
-                print("Hermes 调用 leapashore_readiness，仅检查资料完整性。")
-                print("档案和自查清单完整，未核实校方要求。" if status["state"] == "ready"
-                      else "档案或清单不完整。")
-                print("没有生成确认单，也没有启动表单执行。")
-                raise SystemExit(0)
-            print("1 / 3   Hermes 调用 cup_prepare_study，LeapAshore 核对档案和自查清单。")
-            job, host = from_hermes(lambda: start(a), route["action"])
-            if job["state"] != "awaiting" or launches:
-                raise SystemExit("申请准备未通过，未开始填写。")
-            card = job["card"]
-            print("2 / 3  ", card["target"], "  ·  ", card["fields"], "个字段")
-            print(card["scope"], "。", card["notice"], sep="")
-            try:
-                choice = input("输入 y 确认本地预览，其他输入均取消  ").strip() == "y"
-            except EOFError:
-                choice = False
-            if choice:
-                print("3 / 3   复查记录版本，用本机模型核对候选字段，填写并核验预览。", flush=True)
-            result = confirm(a, job, choice).json()
-            if not choice:
-                assert result["state"] == "declined" and not launches
-                print("已取消，CUP 未启动。")
-            elif result.get("state") == "preview" and result.get("verified"):
-                audit = audits[0]
-                print(f"已核对 {result['checked']} 个字段，提交尝试 {result['submitAttempts']} 次。")
-                calls = route["calls"] + audit["usage"]
-                print("本机模型调用", len(calls), "次，输入与输出合计",
-                      sum(r["input"] + r["output"] for r in calls), "token。")
-                print("预览已通过像素核验。" if audit["vision"] else "本次仅核验 DOM。")
-            else:
-                raise SystemExit("未确认执行结果，已停止。")
-        finally:
-            store.close()
-        raise SystemExit(0)
-
     request = start(a)
     check("await-confirmation", request["state"] == "awaiting" and not launches)
     check("no-other-application", start(b)["reason"] == "not-found")
@@ -250,25 +114,7 @@ if __name__ == "__main__":
 
     host = None
     routes = {}
-    if use_hermes:
-        routes = {key: route_request(request) for key, request in (
-            ("prepare", example), ("check", query), ("skip", "替我提交申请。"))}
-        check("local-model-route", all(
-            name == route["action"] and len(route["calls"]) == 1 and route["calls"][0]["decision"] == name
-            for name, route in routes.items()))
-        only, reached = from_hermes(readiness, routes["check"]["action"])
-        check("hermes-check-only", reached["tool"] == "leapashore_readiness" and
-              only == reached["receipt"] == {"state": "ready"} and not launches)
-        job, host = from_hermes(lambda: start(a), routes["prepare"]["action"])
-        check("hermes-prepare-only", host["tool"] == "cup_prepare_study" and
-              host["denied"] == 3 and host["oneShot"] and host["receipt"] == {"state": "awaiting"}
-              and not launches)
-        missing = seed(other, ready=False)
-        blocked, notice = from_hermes(lambda: start(b, missing))
-        check("hermes-blocked", blocked["reason"] == "checklist-incomplete" and
-              notice["receipt"] == {"state": "blocked"} and not launches)
-    else:
-        job = start(a)
+    job = start(a)
     with ThreadPoolExecutor(max_workers=2) as pool:
         responses = list(pool.map(lambda _: confirm(client(app), job), range(2)))
     check("double-click", sorted(r.status_code for r in responses) == [200,409] and len(launches) == 1)
@@ -339,8 +185,8 @@ if __name__ == "__main__":
         report["miniSkydive"] = MINI.name.removeprefix("MiniSkydive-")
         report["modelRevision"] = json.loads((ROOT / "bench/model.json").read_text())["revision"]
         sources = ["bench/leapashore.py", "bench/mini_guards.py", "scripts/check-leapashore.py",
-                   "scripts/mini_preview.py", "plugins/leapashore_cup/__init__.py",
-                   "plugins/leapashore_cup/mini.py", "examples/study/form.js", "examples/study/preview.js",
+                   "runtime/mini_preview.py", "adapters/leapashore_cup/__init__.py",
+                   "adapters/leapashore_cup/mini.py", "examples/study/form.js", "examples/study/preview.js",
                    "src/form/session.js", "src/form/order.js", "src/form/surface.js"]
         report["sourceSHA256"] = {file: sha256((ROOT / file).read_bytes()).hexdigest() for file in sources}
     print(json.dumps(report))

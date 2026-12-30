@@ -9,7 +9,7 @@ import select
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE = (ROOT / "macos/LeapAshore/Resources/Demo.json").read_bytes()
+FIXTURE = (ROOT / "bench/fixtures/applications.json").read_bytes()
 SAMPLES = json.loads(FIXTURE)["applications"]
 DIGEST = hashlib.sha256(FIXTURE).hexdigest()
 LAUNCHER = [sys.executable, "-IB", ROOT / "scripts/check-leapashore.py", "--mac"]

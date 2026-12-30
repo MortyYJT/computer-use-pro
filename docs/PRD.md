@@ -119,7 +119,7 @@
 - 保留宿主已有的传统模式，实时模式只有一套执行行为。单独运行 OpenSky 需要在两个客户端间交接，单靠传统语音转写则无法满足执行中打断。
 - 建议的默认值包括直接启动后用新会话、单独说“停”先暂停、手动接管后只点按钮恢复、缺麦克风时允许文字操作。性能门槛为待测建议。
 - **D23 的比较方式**　先看能否正确完成，再看每次成功的 token 用量。首批对照包括联动表单、长文本原样填入、历史指代和多次失效。用量不全或没有成功任务时标明无法比较。详见[验证计划第 4 节](验证计划.md)与[专项复盘](桌面感知-Token专项复盘.md)。算例中的节省比例不作为产品承诺。
-- 当前 [Mac 桌面版 0.3.0](LeapAshore-桌面客户端.md)优先对齐 Web 功能和动效，尚未合入电脑操控。另有 [0.1 委托演示](LeapAshore-macOS客户端.md)、[LeapAshore 本机委托](LeapAshore-本机委托.md) 和[历史联调实验](Personal-Agent-联调与评测.md)。新链路使用真实后端和临时数据库。正式顾问对话、跨应用操作、真人语音和实际桌面速度待验证。
+- [LeapAshore 的原生客户端](https://github.com/MortyYJT/LeapAshore/tree/main/macos) 与本插件分仓。正式产品尚无通用桌面操控能力。
 
 ### 5.1　全部模块设计完成后的总体评审与同类项目对比
 
@@ -141,7 +141,7 @@
 3. **中途改口。** 用户说“等等，改左边”。本机先冻结新操作。若右侧方案还在等模型返回，丢弃迟到的建议。若插入指令已经发出，先核对文稿。确认插图已出现就移动原图，结果不明时保持暂停，不能再插一次。
 4. **交还控制。** 已完成时将核验结果送回原会话。用户手动接管时留在本地等待明确恢复。出现两个同名文稿、需要新增权限或无法确认关键结果时，暂停并说明需要用户决定什么。
 
-**待验证的停止路径。** [本机演练](LeapAshore-macOS客户端.md)已验证确认前取消、通道关闭和模型加载时停止。真实桌面对已发出输入的冻结、接管与恢复仍待验证。历史参考中，本机 Hermes 0.21.6 的 [Gateway 中断处理](https://github.com/NousResearch/hermes-agent/blob/73162b00eefde3794bed0afb53d84a19c0eed230/gateway/run_agent_cache.py#L524-L560)在运行中的会话被 `/stop` 打断时可通知插件。[插件卸载](https://github.com/NousResearch/hermes-agent/blob/73162b00eefde3794bed0afb53d84a19c0eed230/hermes_cli/plugins.py#L409-L427)另有清理回调。不能据此假定所有入口或宿主异常退出都会通知 CUP。语音暂停和用户接管须在本机直接生效，宿主断开时停止新输入。现有[动作检查](../src/action-gate.js)只验证单个任务的派发控制，尚未验证真实宿主与桌面联动。
+**待验证的停止路径。** [本机演练](https://github.com/MortyYJT/computer-use-pro/blob/d9317b66cb5bc2ae99a6f909d430bf0f99c3845f/docs/LeapAshore-macOS客户端.md)已验证确认前取消、通道关闭和模型加载时停止。真实桌面对已发出输入的冻结、接管与恢复仍待验证。历史参考中，本机 Hermes 0.21.6 的 [Gateway 中断处理](https://github.com/NousResearch/hermes-agent/blob/73162b00eefde3794bed0afb53d84a19c0eed230/gateway/run_agent_cache.py#L524-L560)在运行中的会话被 `/stop` 打断时可通知插件。[插件卸载](https://github.com/NousResearch/hermes-agent/blob/73162b00eefde3794bed0afb53d84a19c0eed230/hermes_cli/plugins.py#L409-L427)另有清理回调。不能据此假定所有入口或宿主异常退出都会通知 CUP。语音暂停和用户接管须在本机直接生效，宿主断开时停止新输入。现有[动作检查](../src/action-gate.js)只验证单个任务的派发控制，尚未验证真实宿主与桌面联动。
 
 ## 7　CUP Harness 内部架构（讨论稿）
 

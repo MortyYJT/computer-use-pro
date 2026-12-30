@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 # Same isolated FastAPI, migrations and checkpoint store used by test:mini.
 from leapashore import ROOT, COOKIE_NAME, Checkpointer, TestClient, app, router, run_mini_preview
 
-FIXTURE = ROOT / "macos/LeapAshore/Resources/Demo.json"
+FIXTURE = ROOT / "bench/fixtures/applications.json"
 
 
 def send(event, **fields):

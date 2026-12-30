@@ -15,10 +15,8 @@ IMAGE = "pgvector/pgvector:pg16"
 
 def run():
     native = "--mac" in sys.argv
-    if native and sys.argv[1:] != ["--mac"]:
-        raise SystemExit("Use --mac alone for the native session")
-    if "--mini" in sys.argv and ({"--hermes", "--local-model"} & set(sys.argv)):
-        raise SystemExit("MiniSkydive uses its own offline model adapter. Use --mini alone.")
+    if sys.argv[1:] not in ([], ["--mac"], ["--mini"], ["--local-model"]):
+        raise SystemExit("Choose one check: --mac, --mini or --local-model")
     python = API / ".venv/bin/python"
     if not python.is_file():
         raise SystemExit("Set LEAPASHORE_API to a prepared LeapAshore API checkout")
@@ -48,15 +46,9 @@ def run():
             env.update(LEAPASHORE_API=str(API), CUP_LAB="ephemeral",
                        CUP_MINI="1" if "--mini" in sys.argv else "0",
                        CUP_LOCAL_MODEL="1" if "--local-model" in sys.argv else "0",
-                       CUP_HERMES="1" if "--hermes" in sys.argv else "0",
-                       CUP_LIVE="1" if "--interactive" in sys.argv else "0",
-                       CUP_BOOTSTRAP=sys.executable,
                        DATABASE_URL=f"postgresql+psycopg://postgres:{password}@{port}/cup_lab",
                        REDIS_URL="redis://127.0.0.1:1/0", AUTH_ENABLED="false",
                        CHAT_BASE_URL="http://127.0.0.1:1", DOCUMENT_STORAGE_ROOT=wd)
-            if env["CUP_HERMES"] == "1":
-                env.update({k: os.environ[k] for k in ("HERMES_PYTHON", "HERMES_REPO")
-                            if k in os.environ})
             entry = "mac_session.py" if native else "leapashore.py"
             subprocess.run([python, "-IB", ROOT / "bench" / entry], cwd=wd, env=env,
                            check=True, timeout=210 if native else 180)

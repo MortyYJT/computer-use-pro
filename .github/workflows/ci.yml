@@ -1,0 +1,30 @@
+name: Plugin checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  controller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Check Python modules without a host or model
+        run: python3 -m compileall -q adapters runtime scripts bench
+      - name: Install the pinned browser
+        run: ./node_modules/.bin/playwright-core install --with-deps chromium --only-shell
+      - name: Run the synthetic controller matrix and verify raw counts
+        run: |
+          npm run bench -- 1 .local/ci
+          node bench/verify.js .local/ci --controller-only

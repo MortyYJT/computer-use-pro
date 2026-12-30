@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { comparePixels } from '../src/form/compare-pixels.js'
 
-const source = fileURLToPath(new URL('../macos/ReadPreview.swift', import.meta.url))
+const source = fileURLToPath(new URL('../runtime/ReadPreview.swift', import.meta.url))
 const dir = fileURLToPath(new URL('../.local/build/', import.meta.url))
 const binary = dir + 'read-preview'
 

@@ -18,7 +18,7 @@ const median = values => {
 async function checkSource({files, source}) {
   const hash = createHash('sha256')
   for (const name of files) {
-    assert.match(name, /^(?:src|bench|examples|scripts|macos|plugins|test)\/[A-Za-z0-9_.\/-]+$|^package(?:-lock)?\.json$/)
+    assert.match(name, /^(?:src|bench|examples|scripts|macos|plugins|test|tests|runtime|adapters)\/[A-Za-z0-9_.\/-]+$|^package(?:-lock)?\.json$/)
     assert.ok(!name.includes('..'))
     hash.update(name).update(await readFile(name))
   }
@@ -87,6 +87,11 @@ for (const name of summary.cases) {
 }
 console.log('Controller', records.length, 'runs,', summary.summary.completed[0], 'completed,',
   summary.summary.stopped[0], 'expected stops')
+// The dated control run contains no model or desktop results.
+if (process.argv[3] === '--controller-only') {
+  console.log('Controller records only. No desktop, model, or task-success claim.')
+  process.exit(0)
+}
 const {rows: pixels,results} = await json('vision')
 assert.equal(pixels.length,results.pairs)
 assert.ok(pixels.every(r=>r.identicalPair && r.validStimulus))
