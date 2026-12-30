@@ -22,6 +22,8 @@ jobs:
       - run: npm test
       - name: Check Python modules without a host or model
         run: python3 -m compileall -q adapters runtime scripts bench
+      - name: Verify the local approval and pause protocol over pipes
+        run: python3 -B -m unittest discover -s tests -p 'test_*.py'
       - name: Install the pinned browser
         run: ./node_modules/.bin/playwright-core install --with-deps chromium --only-shell
       - name: Run the synthetic controller matrix and verify raw counts
