@@ -1,5 +1,4 @@
-import { openPreviewHost } from './preview-host.js'
-import { buildVision } from './vision.js'
+import { buildVision, openPreviewHost } from './preview-host.js'
 import { isPreviewLocation } from '../examples/form/assignment.js'
 
 const [city, district] = process.argv.slice(2)

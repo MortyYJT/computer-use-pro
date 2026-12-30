@@ -1,5 +1,4 @@
-import { openPreviewHost } from '../scripts/preview-host.js'
-import { buildVision } from '../scripts/vision.js'
+import { buildVision, openPreviewHost } from '../scripts/preview-host.js'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { release } from 'node:os'

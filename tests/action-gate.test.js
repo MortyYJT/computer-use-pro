@@ -1,46 +1,42 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ActionGate } from '../src/action-gate.js'
+import { ActionGate } from 'computer-use-pro/gate'
+import { createController } from 'computer-use-pro'
 
 const forbidden = () => assert.fail('不应执行旧动作')
 
-test('上海结果在暂停并恢复后迟到，只能填写杭州', async () => {
+test('暂停后旧凭据失效，恢复前后都不会误派发', async () => {
   const gate = new ActionGate()
-  const writes = []
-  const shanghai = gate.prepare()
+  const stale = gate.prepare()
+  gate.pause()
   gate.pause()
   assert.equal(gate.prepare(), null)
-  gate.resume()
-  assert.equal(await gate.dispatch(gate.prepare(), () => writes.push('杭州')), 'sent')
-  assert.equal(await gate.dispatch(shanghai, () => writes.push('上海')), 'stale')
-  assert.deepEqual(writes, ['杭州'])
+  assert.equal(await gate.dispatch(stale, forbidden), 'paused')
+  assert.equal(gate.resume(), true)
+  assert.equal(await gate.dispatch(stale, forbidden), 'stale')
+  const writes = []
+  assert.equal(await gate.dispatch(gate.prepare(), () => writes.push('new')), 'sent')
+  assert.equal(await gate.dispatch(stale, () => writes.push('old')), 'stale')
+  assert.deepEqual(writes, ['new'])
 })
 
-test('暂停期间不派发，重复暂停也不会打开开关', async () => {
+test('暂停期间没有派发，直接恢复也要拦截旧凭据', async () => {
   const gate = new ActionGate()
-  const ticket = gate.prepare()
+  const old = gate.prepare()
   gate.pause()
-  gate.pause()
-  assert.equal(await gate.dispatch(ticket, forbidden), 'paused')
   gate.resume()
-  assert.equal(await gate.dispatch(ticket, forbidden), 'stale')
+  assert.equal(await gate.dispatch(old, forbidden), 'stale')
 })
 
-test('不能用其他任务的凭据，不能重复派发', async () => {
+test('拒绝跨任务、空、已用和同一批次的凭据', async () => {
   const gate = new ActionGate()
   const ticket = gate.prepare()
-  assert.equal(await gate.dispatch(new ActionGate().prepare(), forbidden), 'stale')
-  assert.equal(await gate.dispatch(null, forbidden), 'stale')
+  const other = gate.prepare()
+  for (const invalid of [new ActionGate().prepare(), null]) {
+    assert.equal(await gate.dispatch(invalid, forbidden), 'stale')
+  }
   assert.equal(await gate.dispatch(ticket, () => {}), 'sent')
-  assert.equal(await gate.dispatch(ticket, forbidden), 'stale')
-})
-
-test('另一个计划获准后，同一批候选中的旧动作失效', async () => {
-  const gate = new ActionGate()
-  const first = gate.prepare()
-  const second = gate.prepare()
-  assert.equal(await gate.dispatch(first, () => {}), 'sent')
-  assert.equal(await gate.dispatch(second, forbidden), 'stale')
+  for (const old of [ticket, other]) assert.equal(await gate.dispatch(old, forbidden), 'stale')
 })
 
 test('发出的动作不能撤回，回执迟到时不自动解除暂停', async () => {
@@ -93,10 +89,22 @@ test('注销后迟到的错误不能重开任务', async () => {
   assert.equal(gate.state, 'stopped')
 })
 
-test('刚恢复还没生成新计划，旧结果也必须失效', async () => {
-  const gate = new ActionGate()
+test('同一控制器只允许一个任务，旧任务的重复关闭不能解锁新任务', () => {
+  const live = createController()
+  const first = live.createTask()
+  assert.throws(() => live.createTask(), /active/)
+  first.close()
+  const second = live.createTask()
+  first.close()
+  assert.throws(() => live.createTask(), /active/)
+  assert.equal(second.gate.state, 'ready')
+})
+
+test('销毁控制器后任务停止，旧引用不能重开任务', async () => {
+  const live = createController()
+  const { gate } = live.createTask()
   const old = gate.prepare()
-  gate.pause()
-  gate.resume()
-  assert.equal(await gate.dispatch(old, forbidden), 'stale')
+  live.dispose()
+  assert.equal(await gate.dispatch(old, assert.fail), 'stopped')
+  assert.throws(() => live.createTask(), /disposed/)
 })

@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { openPreviewHost } from './preview-host.js'
-import { buildVision } from './vision.js'
+import { buildVision, openPreviewHost } from './preview-host.js'
 import { studyOrder } from '../examples/study/form.js'
 import { openModel } from './local-model.js'
 
